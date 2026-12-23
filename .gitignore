@@ -44,3 +44,4 @@ logs/
 # IDE
 .idea/
 .vscode/
+.venv_backup/

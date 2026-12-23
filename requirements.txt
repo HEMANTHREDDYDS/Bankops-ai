@@ -7,3 +7,4 @@ python-dotenv
 pydantic
 pytest
 ruff
+databricks-sdk==0.180.0

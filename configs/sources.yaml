@@ -1,0 +1,68 @@
+
+sources:
+  - name: customers
+    system: customer_crm
+    format: csv
+    ingestion_type: batch
+    primary_key:
+      - customer_id
+    target_table: bronze.customers
+    required: true
+
+  - name: accounts
+    system: core_banking
+    format: csv
+    ingestion_type: incremental
+    primary_key:
+      - account_id
+    watermark_column: updated_at
+    target_table: bronze.accounts
+    required: true
+
+  - name: transactions
+    system: core_banking
+    format: json
+    ingestion_type: streaming
+    primary_key:
+      - transaction_id
+    event_time_column: transaction_timestamp
+    target_table: bronze.transactions
+    required: true
+
+  - name: card_payments
+    system: card_payment_gateway
+    format: json
+    ingestion_type: streaming
+    primary_key:
+      - payment_id
+    event_time_column: payment_timestamp
+    target_table: bronze.card_payments
+    required: true
+
+  - name: loans
+    system: loan_management
+    format: csv
+    ingestion_type: batch
+    primary_key:
+      - loan_id
+    target_table: bronze.loans
+    required: true
+
+  - name: settlements
+    system: financial_settlement
+    format: csv
+    ingestion_type: batch
+    primary_key:
+      - settlement_id
+    target_table: bronze.settlements
+    required: true
+
+  - name: customer_changes
+    system: customer_crm
+    format: json
+    ingestion_type: cdc
+    primary_key:
+      - customer_id
+    sequence_column: event_sequence
+    target_table: bronze.customer_changes
+    required: false

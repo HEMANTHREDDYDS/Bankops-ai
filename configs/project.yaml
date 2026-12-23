@@ -1,0 +1,61 @@
+
+project:
+  name: BankOps AI
+  version: "0.1.0"
+  organisation: NovaBank
+  environment: development
+  timezone: UTC
+  currency: GBP
+  synthetic_data_only: true
+
+databricks:
+  catalog: bankops
+  schemas:
+    - bronze
+    - silver
+    - gold
+    - quarantine
+    - monitoring
+    - governance
+    - incidents
+
+data_generation:
+  seed: 42
+  customers: 1000
+  accounts: 2000
+  transactions: 10000
+  card_payments: 5000
+  loans: 500
+  branches: 20
+
+pipeline:
+  max_retries: 3
+  retry_delay_seconds: 30
+  timeout_seconds: 600
+  enable_checkpointing: true
+  enable_audit_logging: true
+
+quality:
+  required_completeness: 1.0
+  max_duplicate_transactions: 0
+  reconciliation_tolerance_pence: 0
+  quarantine_invalid_records: true
+  block_invalid_publication: true
+
+monitoring:
+  check_interval_seconds: 60
+  freshness_threshold_minutes: 15
+  target_pipeline_success_rate: 0.995
+  target_recovery_seconds: 300
+
+recovery:
+  enabled: false
+  dry_run: true
+  max_attempts: 3
+  require_high_risk_approval: true
+  allow_unrestricted_sql: false
+
+security:
+  mask_sensitive_data: true
+  enable_audit_trail: true
+  allow_real_customer_data: false

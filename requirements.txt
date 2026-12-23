@@ -1,0 +1,9 @@
+
+pandas
+numpy
+faker
+pyyaml
+python-dotenv
+pydantic
+pytest
+ruff

@@ -1,0 +1,46 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.databrickscfg
+
+# Generated data
+data/raw/*
+data/generated/*
+data/quarantine/*
+
+# Runtime files
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Model artifacts
+*.joblib
+*.pkl
+*.pt
+*.onnx
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Operating system
+.DS_Store
+
+# IDE
+.idea/
+.vscode/

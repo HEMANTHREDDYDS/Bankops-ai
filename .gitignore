@@ -45,3 +45,6 @@ logs/
 .idea/
 .vscode/
 .venv_backup/
+
+# Generated infrastructure reports
+reports/infrastructure_validation.json

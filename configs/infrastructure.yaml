@@ -1,0 +1,47 @@
+
+catalog:
+  name: bankops
+  comment: BankOps AI - Banking Data Reliability and Intelligence Platform
+
+schemas:
+  bronze:
+    comment: Raw banking source data
+    volumes:
+      landing: Incoming banking source files
+      archive: Archived banking source files
+      checkpoints: Streaming checkpoints
+      schema_registry: Ingestion schema metadata
+
+  silver:
+    comment: Validated and transformed banking data
+    volumes: {}
+
+  gold:
+    comment: Financial analytics and business reporting
+    volumes: {}
+
+  quarantine:
+    comment: Rejected and invalid banking records
+    volumes:
+      rejected_files: Rejected source files
+
+  monitoring:
+    comment: Pipeline health and operational metrics
+    volumes:
+      pipeline_logs: Pipeline execution logs
+
+  governance:
+    comment: Security, policies and audit controls
+    volumes:
+      contracts: Banking data contracts
+
+  incidents:
+    comment: Incident management and recovery history
+    volumes:
+      evidence: Incident investigation evidence
+
+provisioning:
+  dry_run: true
+  allow_deletion: false
+  allow_overwrite: false
+  validate_after_creation: true

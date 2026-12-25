@@ -42,3 +42,39 @@ All banking data used in this project is synthetic. This project does not connec
 ## Disclaimer
 
 BankOps AI is an educational, production-inspired prototype. It is not a certified banking production system. Performance and reliability claims will be supported by measured experiments as development progresses.
+## Verified Engineering Milestones
+
+| Metric | Verified Result |
+|---|---:|
+| Synthetic banking records | 2,316,305 |
+| Financial transactions | 1,000,000 |
+| Banking entities | 8 |
+| Generation and validation time | 27.97 seconds |
+| Generation throughput | 133,224 records/second |
+| End-to-end local throughput | 82,811 records/second |
+| Peak process memory | 7.10 GiB |
+| Automated unit tests | 580 passing |
+| Unified data quality checks | 10 |
+| Controlled failure scenarios | 15 |
+| Tested failure detection rate | 100% |
+| Development records uploaded to Databricks | 23,251 |
+| Remote files verified | 9 |
+
+### Performance Engineering
+
+BankOps AI includes reproducible benchmarking across
+four synthetic dataset profiles, isolated worker processes,
+resource safety policies, memory profiling and automated
+scalability analysis.
+
+The largest local benchmark generated and validated
+over 2.3 million synthetic banking records, including
+one million transactions, in approximately 28 seconds.
+
+These results measure local Python generation and
+validation, not distributed Spark ingestion performance.
+
+- [Performance benchmark report](docs/performance_benchmarks.md)
+- [Machine-readable evidence](docs/evidence/scalability_results.json)
+- [Banking data model](docs/banking_data_model.md)
+- [Data generation framework](docs/data_generation.md)

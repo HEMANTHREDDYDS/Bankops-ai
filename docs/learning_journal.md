@@ -253,3 +253,46 @@ Verified milestone: 537 automated tests passed,
 files successfully revalidated without overwriting.
 
 Next: performance and scalability benchmarking.
+
+## Phase 6.14 - Performance and Scalability
+
+Implemented:
+
+- Isolated benchmark worker processes
+- Repeated performance experiments
+- Median and maximum metric aggregation
+- Peak resident memory measurement
+- CPU and wall-clock time measurement
+- Generation and validation throughput
+- Physical memory and disk safety policies
+- Explicit large-profile execution
+- Automated scalability analysis
+- Empirical scaling exponent calculation
+- Machine-readable benchmark evidence
+
+Verified results:
+
+- Development: 23,251 records
+- Integration: 231,822 records
+- Performance: 1,158,267 records
+- Scale: 2,316,305 records
+- Largest transaction count: 1,000,000
+- Largest benchmark runtime: 27.971055 seconds
+- Largest peak memory: 7271.75 MiB
+- Generation throughput: 133223.65 records/second
+- All four benchmark profiles passed quality validation
+- 580 automated unit tests passed
+
+The performance-to-scale generation exponent was
+1.0035, consistent with approximately linear
+empirical scalability over the measured interval.
+
+## Phase 6.15 - Documentation and Evidence
+
+Published measured benchmark documentation and
+machine-readable scalability evidence.
+
+Independent Spark source validation remains pending.
+Large-scale Databricks ingestion has not been measured.
+
+Next phase: Apache Spark and PySpark fundamentals.

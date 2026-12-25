@@ -1,0 +1,27 @@
+version: "1.0.0"
+
+benchmark:
+  synthetic_only: true
+  repetitions: 3
+
+  profiles:
+    - development
+    - integration
+    - performance
+    - scale
+
+  metrics:
+    generation_time: true
+    validation_time: true
+    export_time: true
+    peak_memory: true
+    throughput: true
+    cpu_time: true
+    storage_size: true
+
+  safety:
+    require_quality_pass: true
+    upload_to_databricks: false
+    run_large_profiles_explicitly: true
+
+  report_directory: reports/benchmarks

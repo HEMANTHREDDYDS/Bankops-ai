@@ -1,0 +1,106 @@
+{
+  "created_at": "2026-12-25T09:19:26.826973+00:00",
+  "environment": {
+    "platform": "macOS ARM64",
+    "physical_ram_gib": 32,
+    "python": "3.11",
+    "synthetic_only": true
+  },
+  "profiles_tested": 4,
+  "largest_dataset": 2316305,
+  "largest_transaction_count": 1000000,
+  "million_transaction_milestone": true,
+  "quality_status": "PASS",
+  "profiles": [
+    {
+      "profile": "development",
+      "total_records": 23251,
+      "transactions": 10000,
+      "repetitions": 3,
+      "generation_seconds": 0.181899,
+      "validation_seconds": 0.087096,
+      "elapsed_seconds": 0.269013,
+      "peak_memory_mib": 118.98,
+      "generation_throughput": 127823.45,
+      "quality_status": "PASS",
+      "export_enabled": false
+    },
+    {
+      "profile": "integration",
+      "total_records": 231822,
+      "transactions": 100000,
+      "repetitions": 3,
+      "generation_seconds": 1.63256,
+      "validation_seconds": 0.960991,
+      "elapsed_seconds": 2.593571,
+      "peak_memory_mib": 769.05,
+      "generation_throughput": 141999.09,
+      "quality_status": "PASS",
+      "export_enabled": false
+    },
+    {
+      "profile": "performance",
+      "total_records": 1158267,
+      "transactions": 500000,
+      "repetitions": 1,
+      "generation_seconds": 8.673223,
+      "validation_seconds": 5.141968,
+      "elapsed_seconds": 13.815213,
+      "peak_memory_mib": 3644.45,
+      "generation_throughput": 133545.17,
+      "quality_status": "PASS",
+      "export_enabled": false
+    },
+    {
+      "profile": "scale",
+      "total_records": 2316305,
+      "transactions": 1000000,
+      "repetitions": 1,
+      "generation_seconds": 17.38659,
+      "validation_seconds": 10.584439,
+      "elapsed_seconds": 27.971055,
+      "peak_memory_mib": 7271.75,
+      "generation_throughput": 133223.65,
+      "quality_status": "PASS",
+      "export_enabled": false
+    }
+  ],
+  "comparisons": [
+    {
+      "from_profile": "development",
+      "to_profile": "integration",
+      "record_growth": 9.9704,
+      "generation_growth": 8.9751,
+      "validation_growth": 11.0337,
+      "memory_growth": 6.4637,
+      "generation_exponent": 0.9543,
+      "validation_exponent": 1.0441,
+      "memory_comparable": true,
+      "throughput_change_percent": 11.09
+    },
+    {
+      "from_profile": "integration",
+      "to_profile": "performance",
+      "record_growth": 4.9964,
+      "generation_growth": 5.3127,
+      "validation_growth": 5.3507,
+      "memory_growth": 4.7389,
+      "generation_exponent": 1.0382,
+      "validation_exponent": 1.0426,
+      "memory_comparable": true,
+      "throughput_change_percent": -5.95
+    },
+    {
+      "from_profile": "performance",
+      "to_profile": "scale",
+      "record_growth": 1.9998,
+      "generation_growth": 2.0046,
+      "validation_growth": 2.0584,
+      "memory_growth": 1.9953,
+      "generation_exponent": 1.0035,
+      "validation_exponent": 1.0417,
+      "memory_comparable": true,
+      "throughput_change_percent": -0.24
+    }
+  ]
+}

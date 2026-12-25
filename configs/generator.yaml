@@ -1,0 +1,125 @@
+version: "1.0.0"
+
+generation:
+  seed: 42
+  profile: development
+  locale: en_GB
+  currency: GBP
+  timezone: UTC
+  synthetic_only: true
+  reference_timestamp: "2026-12-24T23:59:59Z"
+  history_days: 365
+
+profiles:
+  development:
+    branches: 20
+    customers: 1000
+    accounts: 2000
+    transactions: 10000
+    card_payments: 5000
+    loans: 500
+
+  integration:
+    branches: 50
+    customers: 10000
+    accounts: 20000
+    transactions: 100000
+    card_payments: 50000
+    loans: 5000
+
+  performance:
+    branches: 100
+    customers: 50000
+    accounts: 100000
+    transactions: 500000
+    card_payments: 250000
+    loans: 25000
+
+  scale:
+    branches: 200
+    customers: 100000
+    accounts: 200000
+    transactions: 1000000
+    card_payments: 500000
+    loans: 50000
+
+distributions:
+  customer_segment:
+    RETAIL: 0.75
+    PREMIUM: 0.15
+    BUSINESS: 0.10
+
+  customer_risk:
+    LOW: 0.75
+    MEDIUM: 0.20
+    HIGH: 0.05
+
+  customer_status:
+    ACTIVE: 0.92
+    INACTIVE: 0.06
+    SUSPENDED: 0.02
+
+  inactive_customer_kyc:
+    VERIFIED: 0.70
+    PENDING: 0.25
+    REJECTED: 0.05
+
+  account_type:
+    CURRENT: 0.60
+    SAVINGS: 0.30
+    BUSINESS: 0.10
+
+  transaction_type:
+    DEPOSIT: 0.20
+    WITHDRAWAL: 0.15
+    TRANSFER: 0.25
+    PAYMENT: 0.35
+    REFUND: 0.05
+
+  transaction_status:
+    SUCCESS: 0.96
+    FAILED: 0.03
+    PENDING: 0.01
+
+  transaction_channel:
+    MOBILE: 0.45
+    WEB: 0.25
+    ATM: 0.15
+    BRANCH: 0.05
+    API: 0.10
+
+  payment_status:
+    APPROVED: 0.94
+    DECLINED: 0.04
+    PENDING: 0.01
+    REVERSED: 0.01
+
+  loan_type:
+    PERSONAL: 0.40
+    MORTGAGE: 0.30
+    BUSINESS: 0.15
+    AUTO: 0.15
+
+settlements:
+  eligible_payment_status: APPROVED
+  settlement_probability: 0.98
+  fee_basis_points: 150
+  maximum_delay_hours: 72
+
+cdc:
+  enabled: true
+  update_probability: 0.15
+  delete_probability: 0.02
+
+quality:
+  corruption_enabled: false
+  duplicate_rate: 0.01
+  missing_value_rate: 0.01
+  orphan_reference_rate: 0.005
+  invalid_amount_rate: 0.005
+
+output:
+  directory: data/generated
+  report_directory: reports/generation
+  json_format: jsonl
+  overwrite: false

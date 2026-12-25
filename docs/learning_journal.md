@@ -89,3 +89,30 @@ when new engineering components are introduced.
 ### Next Phase
 
 Synthetic banking data generation.
+
+## Phase 6.1-6.4 - Synthetic Data Foundation
+
+### Implemented
+
+- Configurable dataset generation profiles.
+- Reproducible Python, NumPy and Faker context.
+- Weighted categorical sampling.
+- Log-normal monetary sampling.
+- Synthetic branch reference data.
+- Synthetic customer master data.
+- Customer age and KYC validation.
+- Deterministic identifiers.
+- Reserved-domain synthetic email addresses.
+
+### Verified Results
+
+- 20 branches generated.
+- 1,000 customers generated.
+- 179 automated tests passed.
+- Zero business rule violations.
+- Zero referential integrity violations.
+- Zero Ruff errors.
+
+### Next Step
+
+Generate interconnected banking accounts.

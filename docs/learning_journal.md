@@ -146,3 +146,30 @@ Generate interconnected banking accounts.
 
 Generate card payment authorisation events and
 prepare downstream settlement reconciliation.
+
+## Phase 6.7-6.8 - Card Payments and Loans
+
+### Implemented
+
+- Synthetic merchant reference registry.
+- Card payment authorisation simulation.
+- Merchant-specific payment distributions.
+- Restricted account payment controls.
+- Customer lending eligibility.
+- Fixed-rate amortisation.
+- Decimal financial calculations.
+- Risk-dependent loan default simulation.
+- Loan portfolio analytics.
+
+### Verified Results
+
+- 5,000 card payments.
+- 500 loans.
+- 18,520 validated base records.
+- 337 automated tests passed.
+- Zero data integrity violations.
+
+### Next Step
+
+Generate financial settlements and reconcile
+approved card payments against merchant settlements.

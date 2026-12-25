@@ -150,3 +150,52 @@ not reconciliation against an external bank ledger.
 Card payment events will be simulated separately
 and must not be added to core banking balances
 without explicit ledger linkage.
+
+## Card Payment Generation
+
+- 5,000 synthetic card payment events.
+- 100 synthetic merchants across 10 categories.
+- 4,631 approved payments.
+- 291 declined payments.
+- 49 pending payments.
+- 29 reversed payments.
+- Gross attempted value: GBP 570,100.83.
+- Approved payment value: GBP 526,377.65.
+- Zero merchant mapping or integrity violations.
+
+## Loan Portfolio Generation
+
+- 500 synthetic loans across 393 borrowers.
+- Four lending products.
+- Customer eligibility and KYC validation.
+- Fixed-rate amortisation using Decimal arithmetic.
+- Integer-pence principal and outstanding balances.
+- Interest rates represented in basis points.
+
+| Metric | Verified Synthetic Value |
+|---|---:|
+| Total principal | GBP 42,209,846.04 |
+| Outstanding principal | GBP 33,796,661.54 |
+| Principal repaid | GBP 8,413,184.50 |
+| Active loans | 385 |
+| Closed loans | 109 |
+| Defaulted loans | 6 |
+| Defaulted outstanding principal | GBP 563,576.64 |
+
+## Phase 6.8 Validation Checkpoint
+
+- All 18,520 base records generated and validated.
+- 337 automated tests passed in 1.60 seconds.
+- Zero integrity violations.
+- Zero business rule violations.
+- Zero loan balance violations.
+- Zero customer eligibility violations.
+- Ruff checks passed.
+- No broken Python dependencies.
+
+## Limitations
+
+Loan risk probabilities are fictional simulation parameters.
+Amortisation uses an idealised repayment schedule.
+No complete loan repayment ledger is implemented.
+Card authorisations are not linked to core account balances.

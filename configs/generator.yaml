@@ -184,3 +184,117 @@ transaction_generation:
       median_pence: 3500
       sigma: 0.9
       maximum_pence: 500000
+
+card_payment_generation:
+  merchant_count: 100
+  restricted_account_attempt_probability: 0.02
+
+  ingestion_delay:
+    minimum_seconds: 1
+    maximum_seconds: 30
+
+  merchant_categories:
+    GROCERIES:
+      probability: 0.25
+      median_pence: 4500
+      sigma: 0.8
+      maximum_pence: 50000
+
+    RETAIL:
+      probability: 0.20
+      median_pence: 6500
+      sigma: 1.1
+      maximum_pence: 200000
+
+    DINING:
+      probability: 0.15
+      median_pence: 3000
+      sigma: 0.7
+      maximum_pence: 50000
+
+    TRANSPORT:
+      probability: 0.10
+      median_pence: 1500
+      sigma: 0.9
+      maximum_pence: 50000
+
+    UTILITIES:
+      probability: 0.08
+      median_pence: 10000
+      sigma: 0.7
+      maximum_pence: 200000
+
+    ENTERTAINMENT:
+      probability: 0.07
+      median_pence: 3500
+      sigma: 0.9
+      maximum_pence: 100000
+
+    TRAVEL:
+      probability: 0.05
+      median_pence: 25000
+      sigma: 1.3
+      maximum_pence: 1000000
+
+    HEALTHCARE:
+      probability: 0.04
+      median_pence: 8000
+      sigma: 1.1
+      maximum_pence: 500000
+
+    ELECTRONICS:
+      probability: 0.04
+      median_pence: 20000
+      sigma: 1.2
+      maximum_pence: 500000
+
+    OTHER:
+      probability: 0.02
+      median_pence: 5000
+      sigma: 1.0
+      maximum_pence: 200000
+
+loan_generation:
+  default_probability:
+    LOW: 0.01
+    MEDIUM: 0.05
+    HIGH: 0.15
+
+  early_repayment_probability: 0.08
+
+  products:
+    PERSONAL:
+      median_pence: 1200000
+      sigma: 0.8
+      minimum_pence: 100000
+      maximum_pence: 5000000
+      minimum_rate_bps: 500
+      maximum_rate_bps: 1500
+      terms_months: [12, 24, 36, 48, 60, 72, 84]
+
+    MORTGAGE:
+      median_pence: 18000000
+      sigma: 0.5
+      minimum_pence: 5000000
+      maximum_pence: 100000000
+      minimum_rate_bps: 300
+      maximum_rate_bps: 700
+      terms_months: [120, 180, 240, 300, 360, 420]
+
+    BUSINESS:
+      median_pence: 7500000
+      sigma: 1.0
+      minimum_pence: 500000
+      maximum_pence: 100000000
+      minimum_rate_bps: 500
+      maximum_rate_bps: 1200
+      terms_months: [24, 36, 60, 84, 120]
+
+    AUTO:
+      median_pence: 1800000
+      sigma: 0.6
+      minimum_pence: 200000
+      maximum_pence: 8000000
+      minimum_rate_bps: 400
+      maximum_rate_bps: 1200
+      terms_months: [24, 36, 48, 60, 72, 84]

@@ -1,0 +1,110 @@
+{
+  "project": "BankOps AI",
+  "phase": "7.14",
+  "benchmark_date": "2026-12-25",
+  "platform": "Databricks Free Edition",
+  "spark_version": "4.2.0",
+  "synthetic_only": true,
+  "benchmark_type": "warm_synthetic_query",
+  "benchmark_results": [
+    {
+      "profile": "development",
+      "source_transactions": 10000,
+      "processed_transactions": 9000,
+      "aggregated_accounts": 1800,
+      "requested_partitions": 8,
+      "repetitions": 3,
+      "validation_seconds": 0.2973,
+      "median_runtime_seconds": 0.322,
+      "minimum_runtime_seconds": 0.3182,
+      "maximum_runtime_seconds": 0.4157,
+      "source_throughput_per_second": 31056.68,
+      "successful_throughput_per_second": 27951.01,
+      "gross_amount_pence": 2247900000,
+      "financial_difference_pence": 0,
+      "invalid_records": 0,
+      "quality_status": "PASS"
+    },
+    {
+      "profile": "integration",
+      "source_transactions": 100000,
+      "processed_transactions": 90000,
+      "aggregated_accounts": 1800,
+      "requested_partitions": 8,
+      "repetitions": 3,
+      "validation_seconds": 0.3086,
+      "median_runtime_seconds": 0.3411,
+      "minimum_runtime_seconds": 0.3334,
+      "maximum_runtime_seconds": 0.3435,
+      "source_throughput_per_second": 293134.11,
+      "successful_throughput_per_second": 263820.7,
+      "gross_amount_pence": 22506500000,
+      "financial_difference_pence": 0,
+      "invalid_records": 0,
+      "quality_status": "PASS"
+    },
+    {
+      "profile": "performance",
+      "source_transactions": 500000,
+      "processed_transactions": 450000,
+      "aggregated_accounts": 1800,
+      "requested_partitions": 8,
+      "repetitions": 3,
+      "validation_seconds": 0.4032,
+      "median_runtime_seconds": 0.3299,
+      "minimum_runtime_seconds": 0.3284,
+      "maximum_runtime_seconds": 0.3316,
+      "source_throughput_per_second": 1515388.98,
+      "successful_throughput_per_second": 1363850.08,
+      "gross_amount_pence": 112545000000,
+      "financial_difference_pence": 0,
+      "invalid_records": 0,
+      "quality_status": "PASS"
+    },
+    {
+      "profile": "scale",
+      "source_transactions": 1000000,
+      "processed_transactions": 900000,
+      "aggregated_accounts": 1800,
+      "requested_partitions": 8,
+      "repetitions": 3,
+      "validation_seconds": 0.3676,
+      "median_runtime_seconds": 0.3323,
+      "minimum_runtime_seconds": 0.3303,
+      "maximum_runtime_seconds": 0.362,
+      "source_throughput_per_second": 3009333.57,
+      "successful_throughput_per_second": 2708400.21,
+      "gross_amount_pence": 225090000000,
+      "financial_difference_pence": 0,
+      "invalid_records": 0,
+      "quality_status": "PASS"
+    }
+  ],
+  "scalability_analysis": [
+    {
+      "comparison": "development -> integration",
+      "volume_growth": 10.0,
+      "runtime_growth": 1.0593,
+      "throughput_change_percent": 843.87
+    },
+    {
+      "comparison": "integration -> performance",
+      "volume_growth": 5.0,
+      "runtime_growth": 0.9672,
+      "throughput_change_percent": 416.96
+    },
+    {
+      "comparison": "performance -> scale",
+      "volume_growth": 2.0,
+      "runtime_growth": 1.0073,
+      "throughput_change_percent": 98.58
+    }
+  ],
+  "limitations": [
+    "Generated on demand using spark.range",
+    "Warm query execution with three repetitions",
+    "Validation runtime measured separately",
+    "No persistent storage ingestion or writes",
+    "No production throughput or cluster scaling claims"
+  ]
+}

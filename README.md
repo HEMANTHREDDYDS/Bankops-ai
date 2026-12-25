@@ -78,3 +78,24 @@ validation, not distributed Spark ingestion performance.
 - [Machine-readable evidence](docs/evidence/scalability_results.json)
 - [Banking data model](docs/banking_data_model.md)
 - [Data generation framework](docs/data_generation.md)
+
+## Distributed Spark Processing
+
+BankOps AI includes distributed banking analytics and
+financial reliability experiments implemented in Databricks.
+
+Verified milestones:
+
+- One million synthetic transactions benchmarked with Spark.
+- 900,000 successful transactions aggregated and reconciled.
+- 115 distributed data quality checks passed.
+- Eight controlled data quality incidents detected.
+- Six controlled financial incidents detected.
+- 76.34% reduction in maximum partition concentration.
+- 99.6% reduction in join input through pre-aggregation.
+- Zero financial discrepancies in reconciliation experiments.
+
+The million-transaction benchmark is a warm synthetic query
+experiment, not a production ingestion throughput measurement.
+
+[Technical report](docs/spark_distributed_processing.md)

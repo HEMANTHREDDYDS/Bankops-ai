@@ -1,10 +1,10 @@
 """Analyse measured BankOps AI scalability results."""
 
+import itertools
 import json
 import math
 from datetime import UTC, datetime
 from pathlib import Path
-import itertools
 
 REPORT_DIRECTORY = Path("reports/benchmarks")
 

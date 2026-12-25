@@ -40,9 +40,11 @@ def publish_report() -> None:
         "",
         "## Measured results",
         "",
-        "| Profile | Transactions | Total records | "
-        "Generation (s) | Validation (s) | "
-        "Total (s) | Peak RAM (MiB) | Quality |",
+        (
+            "| Profile | Transactions | Total records | "
+            "Generation (s) | Validation (s) | "
+            "Total (s) | Peak RAM (MiB) | Quality |"
+        ),
         "|---|---:|---:|---:|---:|---:|---:|---|",
     ]
 
@@ -63,9 +65,11 @@ def publish_report() -> None:
             "",
             "## Scaling analysis",
             "",
-            "| Transition | Record growth | "
-            "Generation growth | Validation growth | "
-            "Memory growth | Generation exponent |",
+            (
+                "| Transition | Record growth | "
+                "Generation growth | Validation growth | "
+                "Memory growth | Generation exponent |"
+            ),
             "|---|---:|---:|---:|---:|---:|",
         ]
     )
@@ -95,8 +99,10 @@ def publish_report() -> None:
             f"- Total records: {largest['total_records']:,}",
             f"- Transactions: {largest['transactions']:,}",
             f"- Total runtime: {largest['elapsed_seconds']:.3f}s",
-            "- Generation throughput: "
-            f"{largest['generation_throughput']:,.2f} records/s",
+            (
+                "- Generation throughput: "
+                f"{largest['generation_throughput']:,.2f} records/s"
+            ),
             f"- Peak RAM: {largest['peak_memory_mib']:,.2f} MiB",
             f"- Quality status: {largest['quality_status']}",
             "",

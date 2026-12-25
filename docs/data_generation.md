@@ -320,3 +320,34 @@ Experiments operate on isolated synthetic dataset copies.
 They do not modify production systems or Databricks tables.
 
 Detection results apply only to the tested scenarios.
+
+## Dataset Export and Cloud Landing Integration
+
+Implemented quality-gated CSV and JSONL exports,
+batch manifests, SHA-256 file verification,
+authenticated Databricks Files API uploads,
+dry-run execution and no-overwrite protection.
+
+Verified development batch:
+
+- Batch ID: 20261225T085103_b414d159a1a9
+- Total banking records: 23,251
+- Data files: 8
+- Data bytes: 4,963,431
+- Local export integrity: PASS
+- Generation, validation and export: 0.339171 seconds
+- Remote files verified: 9, including manifest
+- Repeated upload status: ALREADY_COMPLETE
+- Files uploaded during repeated execution: 0
+- Existing files reused: 9
+- Remote revalidation time: 6.633285 seconds
+- Automated tests: 537 passed
+
+The uploader publishes a completion marker after
+remote integrity verification.
+
+Repeated execution verifies existing files without
+overwriting them. This establishes file-level
+idempotency, not exactly-once table ingestion.
+
+Independent Spark source validation remains pending.

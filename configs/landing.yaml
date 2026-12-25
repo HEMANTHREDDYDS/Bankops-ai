@@ -1,0 +1,26 @@
+version: "1.0.0"
+
+landing:
+  enabled: true
+  synthetic_only: true
+  databricks_profile: BANKOPS
+
+  catalog: bankops
+  schema: bronze
+  volume: landing
+
+  root_path: /Volumes/bankops/bronze/landing
+
+  allowed_profiles:
+    - development
+    - integration
+    - performance
+    - scale
+
+  dry_run: true
+  overwrite: false
+  allow_deletion: false
+  verify_remote_checksum: true
+  require_success_marker: true
+
+  report_directory: reports/uploads

@@ -230,3 +230,26 @@ controlled corruption scenarios detected.
 
 Next: dataset export, integrity manifests and
 Databricks landing zone integration.
+
+## Phase 6.13 - Export and Cloud Landing Integration
+
+Engineering concepts implemented:
+
+- CSV and JSON Lines serialization
+- Deterministic file content
+- Batch identifiers and metadata manifests
+- SHA-256 content verification
+- Quality-gated file publication
+- Unity Catalog managed volume integration
+- Authenticated SDK file transfer
+- Dry-run execution
+- Resumable uploads
+- File-level idempotency
+- Completion marker publication
+- Mock API and transfer failure testing
+
+Verified milestone: 537 automated tests passed,
+23,251 exported banking records and nine remote
+files successfully revalidated without overwriting.
+
+Next: performance and scalability benchmarking.

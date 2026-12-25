@@ -38,3 +38,54 @@
 ### Next Phase
 
 Enterprise Banking Data Modelling.
+
+## Phase 5 - Banking Data Modelling
+
+### Implemented
+
+- Logical and physical banking data modelling.
+- YAML-based data contracts.
+- Eight Pydantic banking models.
+- Record-level schema validation.
+- Business rule validation.
+- Referential integrity checks.
+- Financial settlement reconciliation.
+- Metadata-driven Delta DDL generation.
+- Nested CDC before and after structures.
+- Source-to-contract consistency validation.
+- CDC event and business key separation.
+
+### Verified Results
+
+- 105 automated tests passed in 0.54 seconds.
+- 15 transaction validation scenarios passed.
+- Eight banking entities and 71 top-level fields.
+- Six foreign key relationships.
+- Eight generated Delta table definitions.
+- Eight banking tables confirmed in Databricks.
+- Seven source definitions validated.
+- Zero Ruff errors.
+- No broken Python dependencies.
+
+### Key Engineering Lessons
+
+Financial values should use exact monetary
+representations rather than binary floating-point.
+
+CDC event identifiers and business identifiers
+serve different purposes.
+
+Schema creation alone does not establish
+physical schema consistency.
+
+Data contracts reduce configuration drift.
+
+Bronze ingestion and Silver data quality enforcement
+serve different architectural responsibilities.
+
+Automated regression tests protect existing functionality
+when new engineering components are introduced.
+
+### Next Phase
+
+Synthetic banking data generation.

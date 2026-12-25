@@ -62,7 +62,10 @@ sources:
     format: json
     ingestion_type: cdc
     primary_key:
+      - event_id
+    business_key:
       - customer_id
     sequence_column: event_sequence
+    event_time_column: event_timestamp
     target_table: bronze.customer_changes
     required: false

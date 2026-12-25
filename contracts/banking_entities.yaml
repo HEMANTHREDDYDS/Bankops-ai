@@ -1,0 +1,198 @@
+version: "1.0.0"
+organisation: NovaBank
+synthetic_only: true
+timezone: UTC
+default_currency: GBP
+monetary_unit: minor_units
+
+entities:
+
+  branches:
+    primary_key: branch_id
+    target_records: 20
+    format: csv
+    fields:
+      branch_id: string
+      branch_name: string
+      city: string
+      country: string
+      status: string
+      created_at: timestamp
+    allowed_statuses:
+      - ACTIVE
+      - INACTIVE
+
+  customers:
+    primary_key: customer_id
+    target_records: 1000
+    format: csv
+    fields:
+      customer_id: string
+      first_name: string
+      last_name: string
+      email: string
+      date_of_birth: date
+      customer_segment: string
+      risk_rating: string
+      kyc_status: string
+      status: string
+      created_at: timestamp
+      updated_at: timestamp
+    allowed_statuses:
+      - ACTIVE
+      - INACTIVE
+      - SUSPENDED
+    allowed_risk_ratings:
+      - LOW
+      - MEDIUM
+      - HIGH
+
+  accounts:
+    primary_key: account_id
+    target_records: 2000
+    format: csv
+    foreign_keys:
+      customer_id: customers.customer_id
+      branch_id: branches.branch_id
+    fields:
+      account_id: string
+      customer_id: string
+      branch_id: string
+      account_type: string
+      currency: string
+      opening_balance_pence: long
+      status: string
+      opened_at: timestamp
+      updated_at: timestamp
+    allowed_account_types:
+      - CURRENT
+      - SAVINGS
+      - BUSINESS
+    allowed_statuses:
+      - ACTIVE
+      - FROZEN
+      - CLOSED
+
+  transactions:
+    primary_key: transaction_id
+    target_records: 10000
+    format: json
+    foreign_keys:
+      account_id: accounts.account_id
+    fields:
+      transaction_id: string
+      account_id: string
+      transaction_type: string
+      direction: string
+      amount_pence: long
+      currency: string
+      status: string
+      channel: string
+      transaction_timestamp: timestamp
+      ingestion_timestamp: timestamp
+    allowed_transaction_types:
+      - DEPOSIT
+      - WITHDRAWAL
+      - TRANSFER
+      - PAYMENT
+      - REFUND
+    allowed_directions:
+      - CREDIT
+      - DEBIT
+    allowed_statuses:
+      - SUCCESS
+      - FAILED
+      - PENDING
+    allowed_channels:
+      - MOBILE
+      - WEB
+      - ATM
+      - BRANCH
+      - API
+
+  card_payments:
+    primary_key: payment_id
+    target_records: 5000
+    format: json
+    foreign_keys:
+      account_id: accounts.account_id
+    fields:
+      payment_id: string
+      account_id: string
+      merchant_id: string
+      merchant_category: string
+      amount_pence: long
+      currency: string
+      payment_status: string
+      payment_timestamp: timestamp
+      ingestion_timestamp: timestamp
+    allowed_statuses:
+      - APPROVED
+      - DECLINED
+      - PENDING
+      - REVERSED
+
+  loans:
+    primary_key: loan_id
+    target_records: 500
+    format: csv
+    foreign_keys:
+      customer_id: customers.customer_id
+    fields:
+      loan_id: string
+      customer_id: string
+      loan_type: string
+      principal_pence: long
+      interest_rate_bps: integer
+      term_months: integer
+      outstanding_balance_pence: long
+      status: string
+      issued_at: timestamp
+      updated_at: timestamp
+    allowed_loan_types:
+      - PERSONAL
+      - MORTGAGE
+      - BUSINESS
+      - AUTO
+    allowed_statuses:
+      - ACTIVE
+      - CLOSED
+      - DEFAULTED
+
+  settlements:
+    primary_key: settlement_id
+    format: csv
+    foreign_keys:
+      payment_id: card_payments.payment_id
+    fields:
+      settlement_id: string
+      payment_id: string
+      gross_amount_pence: long
+      fee_pence: long
+      net_amount_pence: long
+      currency: string
+      settlement_status: string
+      settlement_timestamp: timestamp
+    allowed_statuses:
+      - SETTLED
+      - PENDING
+      - FAILED
+
+  customer_changes:
+    primary_key: event_id
+    format: json
+    business_key: customer_id
+    sequence_column: event_sequence
+    fields:
+      event_id: string
+      customer_id: string
+      operation: string
+      event_sequence: long
+      before: object
+      after: object
+      event_timestamp: timestamp
+      ingestion_timestamp: timestamp
+    allowed_operations:
+      - INSERT
+      - UPDATE
+      - DELETE

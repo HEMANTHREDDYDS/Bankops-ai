@@ -110,11 +110,20 @@ settlements:
   settlement_probability: 0.98
   fee_basis_points: 150
   maximum_delay_hours: 72
+  minimum_delay_hours: 1
+  status_distribution:
+    SETTLED: 0.97
+    PENDING: 0.02
+    FAILED: 0.01
 
 cdc:
   enabled: true
   update_probability: 0.15
   delete_probability: 0.02
+  insert_count: 50
+  simulation_days: 7
+  minimum_ingestion_delay_seconds: 1
+  maximum_ingestion_delay_seconds: 300
 
 quality:
   corruption_enabled: false

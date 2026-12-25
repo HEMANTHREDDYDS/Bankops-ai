@@ -199,3 +199,86 @@ Loan risk probabilities are fictional simulation parameters.
 Amortisation uses an idealised repayment schedule.
 No complete loan repayment ledger is implemented.
 Card authorisations are not linked to core account balances.
+
+## Financial Settlement Generation
+
+Implemented synthetic merchant settlement processing,
+exact integer-pence fee calculations, payment-to-settlement
+reconciliation and operational SLA monitoring.
+
+### Verified Settlement Results
+
+| Metric | Result |
+|---|---:|
+| Eligible card payments | 4,631 |
+| Settlement records | 4,526 |
+| Completed settlements | 4,398 |
+| Pending settlements | 82 |
+| Failed settlements | 46 |
+| Gross completed settlements | GBP 499,839.83 |
+| Processing fees | GBP 7,497.67 |
+| Net merchant settlements | GBP 492,342.16 |
+| Financial reconciliation difference | GBP 0.00 |
+
+### Operational Incidents
+
+| Incident | Count |
+|---|---:|
+| Missing settlements | 85 |
+| Settlement SLA breaches | 82 |
+| Failed settlements | 46 |
+| Total incidents | 213 |
+
+Operational incidents are intentionally simulated.
+They do not represent real banking incidents.
+
+## Customer Change Data Capture
+
+Implemented reproducible INSERT, UPDATE and DELETE
+events with before-and-after snapshots, event sequencing,
+event timestamps and ingestion timestamps.
+
+### Verified CDC Results
+
+| Metric | Result |
+|---|---:|
+| Baseline customers | 1,000 |
+| INSERT events | 50 |
+| UPDATE events | 131 |
+| DELETE events | 24 |
+| Total CDC events | 205 |
+| Unique event IDs | 205 |
+| Reconstructed customers | 1,026 |
+| Customer reconciliation difference | 0 |
+| Minimum ingestion delay | 1 second |
+| Maximum ingestion delay | 300 seconds |
+
+The CDC replay engine rejects duplicate events,
+invalid sequences, stale events, incorrect snapshots
+and invalid ingestion timestamps.
+
+## Phase 6.10 Validation Checkpoint
+
+- Eight banking entities generated.
+- 23,251 synthetic banking records.
+- 434 automated tests passed in 2.13 seconds.
+- Zero referential integrity violations.
+- Zero financial reconciliation differences.
+- Zero customer count reconciliation differences.
+
+## Current Limitations
+
+CDC events are simulated rather than captured from
+a production database transaction log.
+
+Event sequences are generated within a single batch.
+Persistent sequence management is not yet implemented.
+
+Customer deletion events do not cascade into historical
+financial records.
+
+Settlement retries are covered by controlled tests,
+but are not automatically generated.
+
+Actual Databricks CDC ingestion and SCD Type 1 and
+Type 2 processing will be implemented in later phases.

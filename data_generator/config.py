@@ -25,6 +25,7 @@ REQUIRED_DISTRIBUTIONS = {
     "customer_status",
     "inactive_customer_kyc",
     "account_type",
+    "account_status",
     "transaction_type",
     "transaction_status",
     "transaction_channel",

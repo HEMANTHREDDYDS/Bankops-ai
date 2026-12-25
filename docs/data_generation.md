@@ -94,3 +94,59 @@ Generated records are excluded from GitHub.
 
 Implement accounts, transactions, card payments,
 loans, settlements and customer CDC generation.
+
+## Account Generation
+
+- 2,000 synthetic banking accounts.
+- 100% customer account coverage.
+- Valid customer and branch foreign keys.
+- Conditional account type and status sampling.
+- Log-normal opening balance distributions.
+- Zero temporal or referential integrity violations.
+
+## Transaction Generation
+
+- 10,000 synthetic banking transactions.
+- 9,183 successful transactions.
+- 709 failed transactions.
+- 108 pending transactions.
+- Five transaction types and five channels.
+- Stateful account balance simulation.
+- Insufficient funds and restricted account controls.
+- Event-time and ingestion-time timestamps.
+- Ingestion delays between 1 and 120 seconds.
+
+## Financial Balance Replay
+
+| Metric | Verified Synthetic Value |
+|---|---:|
+| Opening balances | GBP 11,192,431.51 |
+| Successful credits | GBP 3,125,217.78 |
+| Successful debits | GBP 1,036,505.65 |
+| Closing balances | GBP 13,281,143.64 |
+| Reconciliation difference | GBP 0.00 |
+| Negative balance accounts | 0 |
+
+## Phase 6.6 Validation Checkpoint
+
+- 13,020 interconnected records validated.
+- 245 automated tests passed in 1.13 seconds.
+- Zero integrity violations.
+- Zero financial balance replay issues.
+- Ruff checks passed.
+- No broken Python dependencies.
+
+## Financial Simulation Limitations
+
+Account statuses are treated as fixed during the
+simulated transaction history.
+
+Transfers are single-account events rather than
+paired double-entry ledger postings.
+
+Balance reconciliation is an internal replay check,
+not reconciliation against an external bank ledger.
+
+Card payment events will be simulated separately
+and must not be added to core banking balances
+without explicit ledger linkage.

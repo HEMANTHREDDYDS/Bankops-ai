@@ -69,6 +69,11 @@ distributions:
     SAVINGS: 0.30
     BUSINESS: 0.10
 
+  account_status:
+    ACTIVE: 0.94
+    FROZEN: 0.02
+    CLOSED: 0.04
+
   transaction_type:
     DEPOSIT: 0.20
     WITHDRAWAL: 0.15
@@ -123,3 +128,59 @@ output:
   report_directory: reports/generation
   json_format: jsonl
   overwrite: false
+
+account_generation:
+  opening_balances:
+    CURRENT:
+      median_pence: 150000
+      sigma: 1.1
+      maximum_pence: 50000000
+
+    SAVINGS:
+      median_pence: 500000
+      sigma: 1.3
+      maximum_pence: 100000000
+
+    BUSINESS:
+      median_pence: 2000000
+      sigma: 1.5
+      maximum_pence: 500000000
+
+transaction_generation:
+  restricted_account_attempt_probability: 0.02
+
+  activity:
+    minimum_weight: 0.1
+    sigma: 1.0
+
+  ingestion_delay:
+    minimum_seconds: 1
+    maximum_seconds: 120
+
+  transfer_credit_probability: 0.50
+
+  amounts:
+    DEPOSIT:
+      median_pence: 50000
+      sigma: 1.2
+      maximum_pence: 5000000
+
+    WITHDRAWAL:
+      median_pence: 10000
+      sigma: 0.8
+      maximum_pence: 200000
+
+    TRANSFER:
+      median_pence: 35000
+      sigma: 1.4
+      maximum_pence: 10000000
+
+    PAYMENT:
+      median_pence: 4500
+      sigma: 1.1
+      maximum_pence: 1000000
+
+    REFUND:
+      median_pence: 3500
+      sigma: 0.9
+      maximum_pence: 500000

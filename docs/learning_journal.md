@@ -116,3 +116,33 @@ Synthetic banking data generation.
 ### Next Step
 
 Generate interconnected banking accounts.
+
+## Phase 6.5-6.6 - Accounts and Transactions
+
+### Implemented
+
+- Relational account generation.
+- Customer and branch foreign key validation.
+- Conditional account eligibility.
+- Stateful transaction processing.
+- Weighted account activity.
+- Chronological event generation.
+- Simulated ingestion delays.
+- Integer-pence financial calculations.
+- Insufficient funds protection.
+- Internal financial balance replay.
+
+### Verified Results
+
+- 2,000 accounts.
+- 10,000 transactions.
+- 13,020 validated records.
+- 245 automated tests passed.
+- Zero reconciliation difference.
+- Zero negative balance accounts.
+- Zero Ruff errors.
+
+### Next Step
+
+Generate card payment authorisation events and
+prepare downstream settlement reconciliation.

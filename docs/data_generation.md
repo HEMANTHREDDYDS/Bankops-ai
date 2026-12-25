@@ -282,3 +282,41 @@ but are not automatically generated.
 
 Actual Databricks CDC ingestion and SCD Type 1 and
 Type 2 processing will be implemented in later phases.
+
+## Unified Dataset Generation and Quality Gate
+
+Implemented a reusable generation pipeline covering all
+eight synthetic banking entities.
+
+Verified development profile results:
+
+- 23,251 generated and validated records.
+- 10 out of 10 quality checks passed.
+- 100% check-level quality score.
+- 1,026 reconstructed customers.
+- 213 simulated settlement operational incidents.
+- Local generation time: 0.176076 seconds.
+
+The quality gate includes transaction balance
+reconciliation, settlement reconciliation, schema
+validation, referential integrity and CDC replay.
+
+## Controlled Chaos Engineering
+
+Implemented 15 deterministic data corruption scenarios
+covering schema, completeness, financial consistency,
+referential integrity, temporal rules and CDC reliability.
+
+Verified results:
+
+- 15 out of 15 expected failures detected.
+- 100% scenario-level detection rate.
+- Zero undetected scenarios.
+- Zero validator execution errors.
+- Original synthetic baseline preserved.
+- 499 automated tests passed in 9.46 seconds.
+
+Experiments operate on isolated synthetic dataset copies.
+They do not modify production systems or Databricks tables.
+
+Detection results apply only to the tested scenarios.

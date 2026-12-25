@@ -209,3 +209,24 @@ approved card payments against merchant settlements.
 
 Implement the unified dataset generation pipeline
 and comprehensive data quality validation engine.
+
+## Phase 6.11-6.12 - Quality Gates and Chaos Engineering
+
+Engineering concepts implemented:
+
+- Unified dependency-aware data generation
+- Centralised data quality validation
+- Financial balance reconciliation
+- Deterministic fault injection
+- Failure isolation and blast-radius controls
+- Expected versus actual failure detection
+- Incident severity classification
+- Machine-readable experiment evidence
+- Negative testing and baseline preservation
+
+Verified milestone: 499 passing automated tests,
+10 successful baseline quality checks and all 15
+controlled corruption scenarios detected.
+
+Next: dataset export, integrity manifests and
+Databricks landing zone integration.

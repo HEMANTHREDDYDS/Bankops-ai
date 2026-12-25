@@ -1,0 +1,101 @@
+version: "1.0.0"
+
+chaos:
+  enabled: true
+  synthetic_only: true
+  seed: 42
+  preserve_baseline: true
+  maximum_corruption_rate: 0.05
+  default_corruption_rate: 0.01
+  report_directory: reports/chaos
+
+scenarios:
+  CH001:
+    name: duplicate_transaction
+    entity: transactions
+    severity: HIGH
+    expected_check: referential_integrity_and_uniqueness
+
+  CH002:
+    name: missing_amount
+    entity: transactions
+    severity: HIGH
+    expected_check: schema_and_required_fields
+
+  CH003:
+    name: orphan_account
+    entity: transactions
+    severity: CRITICAL
+    expected_check: referential_integrity_and_uniqueness
+
+  CH004:
+    name: negative_amount
+    entity: transactions
+    severity: CRITICAL
+    expected_check: schema_and_required_fields
+
+  CH005:
+    name: invalid_currency
+    entity: transactions
+    severity: HIGH
+    expected_check: schema_and_required_fields
+
+  CH006:
+    name: unexpected_field
+    entity: transactions
+    severity: MEDIUM
+    expected_check: schema_and_required_fields
+
+  CH007:
+    name: missing_records
+    entity: transactions
+    severity: HIGH
+    expected_check: record_counts
+
+  CH008:
+    name: missing_entity
+    entity: loans
+    severity: CRITICAL
+    expected_check: entity_coverage
+
+  CH009:
+    name: invalid_ingestion_timestamp
+    entity: transactions
+    severity: HIGH
+    expected_check: banking_business_rules
+
+  CH010:
+    name: settlement_amount_mismatch
+    entity: settlements
+    severity: CRITICAL
+    expected_check: settlement_financial_reconciliation
+
+  CH011:
+    name: invalid_loan_balance
+    entity: loans
+    severity: CRITICAL
+    expected_check: loan_balance_consistency
+
+  CH012:
+    name: duplicate_cdc
+    entity: customer_changes
+    severity: HIGH
+    expected_check: cdc_replay_consistency
+
+  CH013:
+    name: out_of_order_cdc
+    entity: customer_changes
+    severity: HIGH
+    expected_check: cdc_replay_consistency
+
+  CH014:
+    name: corrupted_cdc_snapshot
+    entity: customer_changes
+    severity: CRITICAL
+    expected_check: cdc_replay_consistency
+
+  CH015:
+    name: invalid_settlement_timestamp
+    entity: settlements
+    severity: HIGH
+    expected_check: settlement_temporal_consistency

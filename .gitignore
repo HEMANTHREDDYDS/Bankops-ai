@@ -52,3 +52,5 @@ reports/infrastructure_validation.json
 data/generated/
 
 reports/generation/
+
+reports/chaos/

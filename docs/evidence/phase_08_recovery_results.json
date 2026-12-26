@@ -1,0 +1,15 @@
+{
+  "phase": "8.9",
+  "experiment_type": "controlled_sandbox_recovery",
+  "source_records": 10000,
+  "committed_before_failure": 4000,
+  "missing_records": 6000,
+  "recovered_records": 6000,
+  "recovery_seconds": 8.014,
+  "recovery_success_rate_percent": 100.0,
+  "duplicate_records": 0,
+  "replay_records_inserted": 0,
+  "financial_difference_pence": 0,
+  "original_bronze_version_unchanged": true,
+  "status": "PASS"
+}

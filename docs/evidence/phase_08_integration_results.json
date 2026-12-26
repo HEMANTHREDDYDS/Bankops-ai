@@ -1,0 +1,73 @@
+{
+  "phase": "8.10",
+  "batch_id": "20261225T085103_b414d159a1a9",
+  "bronze_entities": 8,
+  "bronze_records": 23251,
+  "duplicate_primary_keys": 0,
+  "source_target_mismatches": 0,
+  "transaction_amount_pence": 497476727,
+  "settlement_arithmetic_failures": 0,
+  "completed_registry_entries": 8,
+  "audit_validation": "PASS",
+  "quarantine_validation": "PASS",
+  "recovery_evidence_validation": "PASS",
+  "entity_results": [
+    {
+      "entity": "branches",
+      "expected_records": 20,
+      "actual_records": 20,
+      "duplicate_keys": 0,
+      "status": "PASS"
+    },
+    {
+      "entity": "customers",
+      "expected_records": 1000,
+      "actual_records": 1000,
+      "duplicate_keys": 0,
+      "status": "PASS"
+    },
+    {
+      "entity": "accounts",
+      "expected_records": 2000,
+      "actual_records": 2000,
+      "duplicate_keys": 0,
+      "status": "PASS"
+    },
+    {
+      "entity": "transactions",
+      "expected_records": 10000,
+      "actual_records": 10000,
+      "duplicate_keys": 0,
+      "status": "PASS"
+    },
+    {
+      "entity": "card_payments",
+      "expected_records": 5000,
+      "actual_records": 5000,
+      "duplicate_keys": 0,
+      "status": "PASS"
+    },
+    {
+      "entity": "loans",
+      "expected_records": 500,
+      "actual_records": 500,
+      "duplicate_keys": 0,
+      "status": "PASS"
+    },
+    {
+      "entity": "settlements",
+      "expected_records": 4526,
+      "actual_records": 4526,
+      "duplicate_keys": 0,
+      "status": "PASS"
+    },
+    {
+      "entity": "customer_changes",
+      "expected_records": 205,
+      "actual_records": 205,
+      "duplicate_keys": 0,
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

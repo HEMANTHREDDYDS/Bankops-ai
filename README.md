@@ -99,3 +99,15 @@ The million-transaction benchmark is a warm synthetic query
 experiment, not a production ingestion throughput measurement.
 
 [Technical report](docs/spark_distributed_processing.md)
+
+## Phase 8 — Metadata-Driven Ingestion
+
+- Ingested 23,251 synthetic banking records across eight Delta tables.
+- Reconciled GBP 4,974,767.27 in transaction amounts.
+- Verified zero duplicate inserts during sequential batch replay.
+- Detected eight controlled data quality failure scenarios.
+- Recovered 6,000 missing records in an isolated experiment
+  with zero financial discrepancy.
+- Observed recovery duration: 8.014 seconds.
+
+[Implementation details](docs/metadata_driven_ingestion.md)

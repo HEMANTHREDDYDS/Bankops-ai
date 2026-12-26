@@ -1,0 +1,95 @@
+version: "1.0.0"
+
+ingestion:
+  enabled: true
+  synthetic_only: true
+  environment: development
+
+  catalog: bankops
+  target_schema: bronze
+  monitoring_schema: monitoring
+  quarantine_schema: quarantine
+
+  execution:
+    mode: bootstrap_batch
+    dry_run: true
+    allow_overwrite: false
+    allow_delete: false
+    max_concurrent_sources: 1
+    fail_fast: true
+
+  landing:
+    root_path: /Volumes/bankops/bronze/landing
+    require_manifest: true
+    require_success_marker: true
+    verify_checksum: true
+    verify_record_count: true
+
+  schema:
+    enforce_explicit_schema: true
+    allow_schema_evolution: false
+    allow_unknown_columns: false
+    fail_on_missing_required_columns: true
+
+  quality:
+    enabled: true
+    required_completeness: 1.0
+    max_duplicate_keys: 0
+    max_invalid_records: 0
+    validate_foreign_keys: true
+    block_invalid_publication: true
+
+  idempotency:
+    enabled: true
+    strategy: batch_entity_tracking
+    prevent_duplicate_batch: true
+    verify_batch_fingerprint: true
+
+  audit:
+    enabled: true
+    table: bankops.monitoring.ingestion_audit
+    capture_record_counts: true
+    capture_duration: true
+    capture_errors: true
+    capture_batch_id: true
+    capture_run_id: true
+
+  quarantine:
+    enabled: true
+    volume_path: /Volumes/bankops/quarantine/rejected_files
+    preserve_original_payload: true
+    capture_failure_reason: true
+
+  recovery:
+    enabled: false
+    dry_run: true
+    max_attempts: 3
+    retry_delay_seconds: 30
+    require_approval: true
+
+  reference_sources:
+    - name: branches
+      system: banking_reference_data
+      format: csv
+      ingestion_type: batch
+      primary_key:
+        - branch_id
+      target_table: bronze.branches
+      required: true
+
+  dependencies:
+    branches: []
+    customers: []
+    accounts:
+      - branches
+      - customers
+    transactions:
+      - accounts
+    card_payments:
+      - accounts
+    loans:
+      - customers
+    settlements:
+      - card_payments
+    customer_changes:
+      - customers

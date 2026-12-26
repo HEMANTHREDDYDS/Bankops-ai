@@ -58,3 +58,6 @@ reports/chaos/
 reports/uploads/
 
 reports/benchmarks/
+
+# Generated ingestion reports
+reports/ingestion/

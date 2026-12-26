@@ -1,8 +1,8 @@
 # Databricks notebook source
-import time
 import json
-
+import time
 from statistics import median
+
 from pyspark.sql import functions as F
 
 spark.sql("USE CATALOG bankops")
@@ -414,4 +414,3 @@ print(json.dumps({
 }, indent=2))
 
 # COMMAND ----------
-

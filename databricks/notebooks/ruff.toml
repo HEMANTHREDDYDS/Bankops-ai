@@ -1,0 +1,8 @@
+target-version = "py311"
+builtins = ["spark", "display", "dbutils"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "BLE", "SIM", "RUF"]
+
+[lint.per-file-ignores]
+"*.py" = ["E402", "F401", "F811", "BLE001", "SIM113", "RUF007"]

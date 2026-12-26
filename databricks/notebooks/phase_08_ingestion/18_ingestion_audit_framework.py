@@ -1,10 +1,10 @@
 # Databricks notebook source
 import json
 import time
-
-from datetime import datetime, timezone
+from datetime import UTC, datetime, timezone
 from pathlib import Path
 from uuid import uuid4
+
 from pyspark.sql import functions as F
 
 spark.sql("SET TIME ZONE 'UTC'")
@@ -93,7 +93,7 @@ def persist_audit(record):
 
 
 def start_audit(entity, expected_records, run_id=RUN_ID):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
 
     record = {
         "audit_id": str(uuid4()),
@@ -134,7 +134,7 @@ def finish_audit(
     assert record["status"] == "STARTED"
     assert 0 <= records_rejected <= records_read
 
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
 
     completed = {
         **record,
@@ -326,4 +326,3 @@ print(json.dumps(summary, indent=2))
 print("[PASS] Phase 8.5 completed")
 
 # COMMAND ----------
-

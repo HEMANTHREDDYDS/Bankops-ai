@@ -1,0 +1,18 @@
+{
+  "phase": "9.1-9.4",
+  "ingestion_strategy": "FULL_SNAPSHOT_REPLACEMENT",
+  "evidence_source": "confirmed_notebook_output",
+  "initial_customers": 1000,
+  "final_customers": 1030,
+  "new_customers": 50,
+  "updated_customers": 100,
+  "removed_customers": 20,
+  "unchanged_customers": 880,
+  "initial_load_seconds": 4.016,
+  "second_load_seconds": 4.893,
+  "invalid_snapshots_blocked": 4,
+  "duplicate_primary_keys": 0,
+  "replay_record_growth": 0,
+  "original_bronze_version_unchanged": true,
+  "status": "PASS"
+}

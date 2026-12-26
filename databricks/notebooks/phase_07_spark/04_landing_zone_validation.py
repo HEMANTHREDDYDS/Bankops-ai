@@ -144,8 +144,8 @@ print("[PASS] All Spark source record counts reconciled")
 
 import json
 import sys
+from datetime import UTC, datetime, timezone
 from pathlib import Path
-from datetime import datetime, timezone
 
 spark.sql("USE CATALOG bankops")
 spark.sql("USE SCHEMA bronze")
@@ -157,7 +157,7 @@ print("=" * 65)
 
 print("Python version:", sys.version.split()[0])
 print("Spark version:", spark.version)
-print("Execution time:", datetime.now(timezone.utc))
+print("Execution time:", datetime.now(UTC))
 
 display(
     spark.sql("""
@@ -487,4 +487,3 @@ print("Record reconciliation: PASS")
 print("Overall status: PASS")
 
 # COMMAND ----------
-

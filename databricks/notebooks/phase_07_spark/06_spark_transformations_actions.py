@@ -414,4 +414,3 @@ print("Aggregation reconciliation: PASS")
 print("\n[PASS] Phase 7.4 completed")
 
 # COMMAND ----------
-

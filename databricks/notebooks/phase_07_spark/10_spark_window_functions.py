@@ -1,7 +1,7 @@
 # Databricks notebook source
 import json
-
 from pathlib import Path
+
 from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
@@ -951,4 +951,3 @@ print("Controlled anomaly detection: PASS")
 print("\n[PASS] Phase 7.8 completed")
 
 # COMMAND ----------
-

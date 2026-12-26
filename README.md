@@ -111,3 +111,14 @@ experiment, not a production ingestion throughput measurement.
 - Observed recovery duration: 8.014 seconds.
 
 [Implementation details](docs/metadata_driven_ingestion.md)
+
+## Phase 9 - Full and Incremental Batch Ingestion
+
+- Implemented full-snapshot replacement and incremental Delta MERGE.
+- Validated 1,030 customers and 2,050 accounts.
+- Recovered 20 late updates and ignored 10 stale updates.
+- Reconciled persistent watermark after recovery.
+- Achieved zero duplicate keys and zero financial discrepancy.
+- Protected original Bronze tables.
+
+See [Phase 9 documentation](docs/batch_ingestion.md).

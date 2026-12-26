@@ -315,3 +315,18 @@ and verified financial correctness.
 Implemented metadata-driven ingestion, dynamic schemas, audit simulations, batch fingerprinting, quality-gated Bronze ingestion, quarantine and controlled recovery.
 
 Validated 23,251 Bronze records and recovered 6,000 missing sandbox records with zero financial discrepancy.
+
+## Phase 9 - Full and Incremental Batch Ingestion
+
+Completed full-snapshot ingestion, incremental MERGE,
+persistent watermarks, late-arrival handling, stale-update
+protection, recovery, replay and financial reconciliation.
+
+Final validation: PASS.
+
+Key learning: reconcile committed target data before
+advancing a persistent ingestion watermark.
+
+## Phase 9 - Fresh Recovery Validation
+
+Full and incremental ingestion validated. Failure recovery, late arrivals, watermark management and financial reconciliation passed.

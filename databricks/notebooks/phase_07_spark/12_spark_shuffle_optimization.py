@@ -1,9 +1,9 @@
 # Databricks notebook source
 import json
 import time
-
 from pathlib import Path
 from statistics import median
+
 from pyspark.sql import functions as F
 
 spark.sql("USE CATALOG bankops")
@@ -306,4 +306,3 @@ print("Original data integrity: PASS")
 print("\n[PASS] Phase 7.10 completed")
 
 # COMMAND ----------
-

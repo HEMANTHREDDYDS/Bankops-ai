@@ -1,7 +1,7 @@
 # Databricks notebook source
 import json
-
 from pathlib import Path
+
 from pyspark.sql import functions as F
 
 spark.sql("USE CATALOG bankops")
@@ -452,4 +452,3 @@ print("Operational SLA monitoring: PASS")
 print("\n[PASS] Phase 7.12 completed")
 
 # COMMAND ----------
-

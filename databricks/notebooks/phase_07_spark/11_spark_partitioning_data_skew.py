@@ -1,8 +1,8 @@
 # Databricks notebook source
 import json
 import time
-
 from pathlib import Path
+
 from pyspark.sql import functions as F
 
 spark.sql("USE CATALOG bankops")
@@ -805,4 +805,3 @@ print("Performance experiment: PASS")
 print("\n[PASS] Phase 7.9 completed")
 
 # COMMAND ----------
-

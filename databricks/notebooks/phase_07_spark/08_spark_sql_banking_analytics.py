@@ -1,6 +1,7 @@
 # Databricks notebook source
 import json
 from pathlib import Path
+
 from pyspark.sql import functions as F
 
 spark.sql("USE CATALOG bankops")
@@ -527,4 +528,3 @@ print("SQL and PySpark reconciliation: PASS")
 print("\n[PASS] Phase 7.6 completed")
 
 # COMMAND ----------
-

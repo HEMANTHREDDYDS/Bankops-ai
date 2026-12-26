@@ -1,8 +1,8 @@
 # Databricks notebook source
 import json
 import time
-
 from uuid import uuid4
+
 from pyspark.sql import functions as F
 
 spark.sql("SET TIME ZONE 'UTC'")
@@ -338,4 +338,3 @@ print(json.dumps(summary, indent=2))
 print("[PASS] Phase 8.9 completed")
 
 # COMMAND ----------
-

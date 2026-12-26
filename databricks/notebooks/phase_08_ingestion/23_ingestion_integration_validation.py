@@ -1,7 +1,7 @@
 # Databricks notebook source
 import json
-
 from pathlib import Path
+
 from pyspark.sql import functions as F
 
 spark.sql("SET TIME ZONE 'UTC'")
@@ -271,4 +271,3 @@ print("\nEvidence:", output)
 print("[PASS] Phase 8 integration validation")
 
 # COMMAND ----------
-

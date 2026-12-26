@@ -1,7 +1,7 @@
 # Databricks notebook source
 import json
-
 from pathlib import Path
+
 from pyspark.sql import functions as F
 
 spark.sql("USE CATALOG bankops")
@@ -536,4 +536,3 @@ print("Original data integrity: PASS")
 print("\n[PASS] Phase 7.13 completed")
 
 # COMMAND ----------
-

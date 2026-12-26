@@ -1,11 +1,11 @@
 # Databricks notebook source
 import csv
-import json
 import hashlib
-
+import json
+from datetime import UTC, datetime, timezone
 from pathlib import Path
 from uuid import uuid4
-from datetime import datetime, timezone
+
 from pyspark.sql import functions as F
 
 spark.sql("SET TIME ZONE 'UTC'")
@@ -388,7 +388,7 @@ def register_completed(entity):
         "status": "COMPLETED",
         "expected_records": entries[entity]["record_count"],
         "execution_mode": MODE,
-        "completed_at": datetime.now(timezone.utc),
+        "completed_at": datetime.now(UTC),
     }
 
     view = f"registry_{uuid4().hex}"
@@ -563,4 +563,3 @@ print(json.dumps(summary, indent=2))
 print("[PASS] Phase 8.7 completed")
 
 # COMMAND ----------
-

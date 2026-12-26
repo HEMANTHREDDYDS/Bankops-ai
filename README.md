@@ -122,3 +122,12 @@ experiment, not a production ingestion throughput measurement.
 - Protected original Bronze tables.
 
 See [Phase 9 documentation](docs/batch_ingestion.md).
+
+## Phase 10 - Databricks Auto Loader
+
+- Automatically ingested 10,000 transactions.
+- Validated persistent checkpoint restart.
+- Detected and removed 200 duplicate transactions.
+- Prevented GBP 112,142.45 synthetic overstatement.
+- Blocked two conflicting payload scenarios.
+- Achieved zero financial discrepancy.

@@ -1,0 +1,25 @@
+{
+  "version": "1.1.0",
+  "previous_version": "1.0.0",
+  "entity": "transactions",
+  "synthetic_only": true,
+  "required_fields": {
+    "transaction_id": "string",
+    "account_id": "string",
+    "transaction_type": "string",
+    "direction": "string",
+    "amount_pence": "bigint",
+    "currency": "string",
+    "status": "string",
+    "channel": "string",
+    "transaction_timestamp": "timestamp",
+    "ingestion_timestamp": "timestamp"
+  },
+  "optional_fields": {
+    "device_id": "string",
+    "fraud_score": "double"
+  },
+  "approval_mode": "SIMULATED_MANUAL_APPROVAL",
+  "approval_granted": true,
+  "status": "APPROVED"
+}

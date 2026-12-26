@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "entity": "transactions",
+  "synthetic_only": true,
+  "required_fields": {
+    "transaction_id": "string",
+    "account_id": "string",
+    "transaction_type": "string",
+    "direction": "string",
+    "amount_pence": "bigint",
+    "currency": "string",
+    "status": "string",
+    "channel": "string",
+    "transaction_timestamp": "timestamp",
+    "ingestion_timestamp": "timestamp"
+  },
+  "optional_fields": {},
+  "status": "SUPERSEDED_IN_EXPERIMENT"
+}

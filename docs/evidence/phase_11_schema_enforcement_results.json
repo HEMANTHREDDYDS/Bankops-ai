@@ -1,0 +1,285 @@
+{
+  "phase": "11.1-11.5",
+  "run_id": "661c165f90784ad28ed2c0fa1bbe8b90",
+  "contract_version": "1.0.0",
+  "contract_schema_match": true,
+  "expected_schema_fields": 10,
+  "expected_fields": {
+    "transaction_id": "string",
+    "account_id": "string",
+    "transaction_type": "string",
+    "direction": "string",
+    "amount_pence": "bigint",
+    "currency": "string",
+    "status": "string",
+    "channel": "string",
+    "transaction_timestamp": "timestamp",
+    "ingestion_timestamp": "timestamp"
+  },
+  "source_records": 10000,
+  "compatible_schema_tests_passed": 2,
+  "schema_drift_scenarios": 8,
+  "schema_drift_detected": 8,
+  "breaking_changes_detected": 6,
+  "additive_changes_detected": 2,
+  "invalid_payload_scenarios": 8,
+  "invalid_payloads_detected": 8,
+  "total_failure_scenarios_detected": 16,
+  "blocked_publications": 8,
+  "target_unchanged_during_invalid_publications": true,
+  "valid_records_inserted": 1000,
+  "replay_records_inserted": 0,
+  "final_target_records": 1000,
+  "duplicate_primary_keys": 0,
+  "missing_records": 0,
+  "unexpected_records": 0,
+  "expected_amount_pence": 49009361,
+  "actual_amount_pence": 49009361,
+  "financial_difference_pence": 0,
+  "original_bronze_version_unchanged": true,
+  "source_target_equality": "PASS",
+  "source_table": "bankops.bronze.transactions",
+  "baseline_version": 1,
+  "target_table": "bankops.incidents.schema_enforcement_661c165f90784ad28ed2c0fa1bbe8b90",
+  "rejected_payload_path": "/Volumes/bankops/bronze/landing/schema_drift/661c165f90784ad28ed2c0fa1bbe8b90/rejected_payloads.jsonl",
+  "drift_results": [
+    {
+      "scenario_id": "SD001",
+      "description": "Missing currency",
+      "expected_error": "MISSING_REQUIRED_COLUMNS",
+      "detected": true,
+      "expected_column_count": 10,
+      "actual_column_count": 9,
+      "missing_columns": [
+        "currency"
+      ],
+      "unexpected_columns": [],
+      "type_mismatches": [],
+      "duplicate_columns": [],
+      "error_codes": [
+        "MISSING_REQUIRED_COLUMNS"
+      ],
+      "classification": "BREAKING",
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "SD002",
+      "description": "Missing transaction ID",
+      "expected_error": "MISSING_REQUIRED_COLUMNS",
+      "detected": true,
+      "expected_column_count": 10,
+      "actual_column_count": 9,
+      "missing_columns": [
+        "transaction_id"
+      ],
+      "unexpected_columns": [],
+      "type_mismatches": [],
+      "duplicate_columns": [],
+      "error_codes": [
+        "MISSING_REQUIRED_COLUMNS"
+      ],
+      "classification": "BREAKING",
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "SD003",
+      "description": "Unexpected device ID",
+      "expected_error": "UNEXPECTED_COLUMNS",
+      "detected": true,
+      "expected_column_count": 10,
+      "actual_column_count": 11,
+      "missing_columns": [],
+      "unexpected_columns": [
+        "device_id"
+      ],
+      "type_mismatches": [],
+      "duplicate_columns": [],
+      "error_codes": [
+        "UNEXPECTED_COLUMNS"
+      ],
+      "classification": "ADDITIVE",
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "SD004",
+      "description": "Unexpected fraud score",
+      "expected_error": "UNEXPECTED_COLUMNS",
+      "detected": true,
+      "expected_column_count": 10,
+      "actual_column_count": 11,
+      "missing_columns": [],
+      "unexpected_columns": [
+        "fraud_score"
+      ],
+      "type_mismatches": [],
+      "duplicate_columns": [],
+      "error_codes": [
+        "UNEXPECTED_COLUMNS"
+      ],
+      "classification": "ADDITIVE",
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "SD005",
+      "description": "Renamed transaction ID",
+      "expected_error": "MISSING_REQUIRED_COLUMNS",
+      "detected": true,
+      "expected_column_count": 10,
+      "actual_column_count": 10,
+      "missing_columns": [
+        "transaction_id"
+      ],
+      "unexpected_columns": [
+        "txn_id"
+      ],
+      "type_mismatches": [],
+      "duplicate_columns": [],
+      "error_codes": [
+        "MISSING_REQUIRED_COLUMNS",
+        "UNEXPECTED_COLUMNS"
+      ],
+      "classification": "BREAKING",
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "SD006",
+      "description": "Amount converted to string",
+      "expected_error": "DATA_TYPE_MISMATCH",
+      "detected": true,
+      "expected_column_count": 10,
+      "actual_column_count": 10,
+      "missing_columns": [],
+      "unexpected_columns": [],
+      "type_mismatches": [
+        {
+          "column": "amount_pence",
+          "expected_type": "bigint",
+          "actual_type": "string"
+        }
+      ],
+      "duplicate_columns": [],
+      "error_codes": [
+        "DATA_TYPE_MISMATCH"
+      ],
+      "classification": "BREAKING",
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "SD007",
+      "description": "Timestamp converted to string",
+      "expected_error": "DATA_TYPE_MISMATCH",
+      "detected": true,
+      "expected_column_count": 10,
+      "actual_column_count": 10,
+      "missing_columns": [],
+      "unexpected_columns": [],
+      "type_mismatches": [
+        {
+          "column": "transaction_timestamp",
+          "expected_type": "timestamp",
+          "actual_type": "string"
+        }
+      ],
+      "duplicate_columns": [],
+      "error_codes": [
+        "DATA_TYPE_MISMATCH"
+      ],
+      "classification": "BREAKING",
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "SD008",
+      "description": "Duplicate currency column",
+      "expected_error": "DUPLICATE_COLUMN_NAMES",
+      "detected": true,
+      "expected_column_count": 10,
+      "actual_column_count": 11,
+      "missing_columns": [],
+      "unexpected_columns": [],
+      "type_mismatches": [],
+      "duplicate_columns": [
+        "currency"
+      ],
+      "error_codes": [
+        "DUPLICATE_COLUMN_NAMES"
+      ],
+      "classification": "BREAKING",
+      "status": "BLOCKED"
+    }
+  ],
+  "payload_results": [
+    {
+      "scenario_id": "JP001",
+      "expected_error": "MALFORMED_JSON",
+      "error_codes": [
+        "MALFORMED_JSON"
+      ],
+      "detected": true,
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "JP002",
+      "expected_error": "INVALID_JSON_STRUCTURE",
+      "error_codes": [
+        "INVALID_JSON_STRUCTURE"
+      ],
+      "detected": true,
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "JP003",
+      "expected_error": "MISSING_REQUIRED_FIELDS",
+      "error_codes": [
+        "MISSING_REQUIRED_FIELDS"
+      ],
+      "detected": true,
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "JP004",
+      "expected_error": "UNEXPECTED_FIELDS",
+      "error_codes": [
+        "UNEXPECTED_FIELDS"
+      ],
+      "detected": true,
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "JP005",
+      "expected_error": "INVALID_TYPE:amount_pence",
+      "error_codes": [
+        "INVALID_TYPE:amount_pence"
+      ],
+      "detected": true,
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "JP006",
+      "expected_error": "INVALID_TIMESTAMP:transaction_timestamp",
+      "error_codes": [
+        "INVALID_TIMESTAMP:transaction_timestamp"
+      ],
+      "detected": true,
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "JP007",
+      "expected_error": "NULL_REQUIRED_FIELD:transaction_id",
+      "error_codes": [
+        "NULL_REQUIRED_FIELD:transaction_id"
+      ],
+      "detected": true,
+      "status": "BLOCKED"
+    },
+    {
+      "scenario_id": "JP008",
+      "expected_error": "DUPLICATE_JSON_KEY",
+      "error_codes": [
+        "DUPLICATE_JSON_KEY"
+      ],
+      "detected": true,
+      "status": "BLOCKED"
+    }
+  ],
+  "status": "PASS"
+}

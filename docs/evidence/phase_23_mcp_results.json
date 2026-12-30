@@ -1,0 +1,28 @@
+{
+  "phase": "23.1-23.10",
+  "run_id": "0e53f2ffbf164f449c6b83a7d64bf635",
+  "mcp_sdk_version": "1.30.0",
+  "transport": "stdio",
+  "registered_tools": [
+    "get_banking_overview",
+    "get_incident_details",
+    "get_incident_memory",
+    "get_recovery_runbook",
+    "list_incidents",
+    "recommend_recovery"
+  ],
+  "tools_discovered": 6,
+  "successful_tool_calls": 7,
+  "invalid_requests_blocked": 3,
+  "banking_transactions": 10000,
+  "registered_incidents": 10,
+  "retrieved_memory_documents": 3,
+  "controlled_recovery_decision": "DRY_RUN",
+  "operational_recovery_decision": "RECOMMEND_ONLY",
+  "langgraph_integration": "PASS",
+  "data_source": "VERSIONED_SYNTHETIC_EVIDENCE",
+  "read_only_tools": 6,
+  "unrestricted_sql_available": false,
+  "recovery_executed": false,
+  "status": "PASS"
+}

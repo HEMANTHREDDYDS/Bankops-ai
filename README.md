@@ -246,3 +246,13 @@ See [Agentic AI Architecture](docs/agentic_ai_architecture.md).
 - Evidence citation validation and human-review safeguards
 
 See [Incident Memory](docs/incident_memory.md).
+
+## Model Context Protocol
+
+- Six standardized banking MCP tools
+- Local MCP client-server communication
+- Historical incident and runbook retrieval
+- LangGraph context integration
+- Read-only and advisory-only recovery safeguards
+
+See [MCP Integration](docs/mcp_integration.md).

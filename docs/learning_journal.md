@@ -384,3 +384,9 @@ Implemented LangGraph orchestration, specialist routing, hosted LLM investigatio
 Implemented persistent semantic memory, cosine similarity retrieval,
 historical evidence grounding, citation validation and advisory-only
 RAG investigations. Human review remains mandatory.
+
+## Phase 23 - Model Context Protocol
+
+Implemented six read-only MCP tools, protocol communication,
+structured context retrieval, LangGraph integration and recovery
+authorization protection using verified synthetic evidence snapshots.

@@ -1,0 +1,14 @@
+{
+  "run_id": 975024233330858,
+  "workflow_status": "FAILED",
+  "task_results": {
+    "finalize": "FAILED",
+    "silver_check": "FAILED",
+    "gold_check": "UPSTREAM_FAILED",
+    "bronze_check": "SUCCESS"
+  },
+  "silver_retry_count": 1,
+  "retry_verified": true,
+  "gold_execution_blocked": true,
+  "failure_finalizer_executed": true
+}

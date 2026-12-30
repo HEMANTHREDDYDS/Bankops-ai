@@ -1,0 +1,16 @@
+{
+  "phase": "19.11",
+  "baseline_run_id": "816543770478744",
+  "failure_run_id": "975024233330858",
+  "recovery_run_id": "1115402413381929",
+  "validated_workflow_runs": 3,
+  "audit_records": 11,
+  "successful_task_records": 9,
+  "failed_task_records": 2,
+  "duplicate_audit_records": 0,
+  "controlled_failure_verified": true,
+  "downstream_execution_blocked": true,
+  "recovery_audit_verified": true,
+  "audit_table": "bankops.monitoring.workflow_task_audit",
+  "status": "PASS"
+}

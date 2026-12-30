@@ -1,0 +1,30 @@
+{
+  "phase": "19.6-19.10",
+  "job_id": 620910570211049,
+  "baseline_run_id": 816543770478744,
+  "failure_run_id": 975024233330858,
+  "recovery_run_id": 1115402413381929,
+  "controlled_failure_detected": true,
+  "failed_task": "silver_check",
+  "retry_count": 1,
+  "retry_verified": true,
+  "downstream_execution_blocked": true,
+  "failure_finalizer_executed": true,
+  "failure_task_results": {
+    "finalize": "FAILED",
+    "silver_check": "FAILED",
+    "gold_check": "UPSTREAM_FAILED",
+    "bronze_check": "SUCCESS"
+  },
+  "recovery_task_results": {
+    "finalize": "SUCCESS",
+    "silver_check": "SUCCESS",
+    "gold_check": "SUCCESS",
+    "bronze_check": "SUCCESS"
+  },
+  "recovery_successful_tasks": 4,
+  "recovery_method": "CLEAN_WORKFLOW_RERUN",
+  "original_execution_history_preserved": true,
+  "schedule_paused": true,
+  "status": "PASS"
+}

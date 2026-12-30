@@ -208,3 +208,12 @@ See [Pipeline Observability](docs/pipeline_observability.md).
 - Incident correlation and safe recovery recommendations.
 
 See [Incident Management](docs/incident_management.md).
+
+## Workflow Orchestration and Scheduling
+
+- Databricks Lakeflow Jobs with dependent serverless tasks.
+- Automatic retries and controlled failure handling.
+- Workflow recovery and persistent execution monitoring.
+- Configurable daily scheduling.
+
+See [Workflow Orchestration](docs/workflow_orchestration.md).

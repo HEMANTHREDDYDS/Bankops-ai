@@ -1,0 +1,20 @@
+{
+  "phase": "19.1-19.5",
+  "job_id": 620910570211049,
+  "run_id": 816543770478744,
+  "total_tasks": 4,
+  "successful_tasks": 4,
+  "task_results": {
+    "finalize": "SUCCESS",
+    "silver_check": "SUCCESS",
+    "gold_check": "SUCCESS",
+    "bronze_check": "SUCCESS"
+  },
+  "schedule": {
+    "quartz_cron_expression": "0 0 8 * * ?",
+    "timezone_id": "UTC",
+    "pause_status": "PAUSED"
+  },
+  "controlled_failure": false,
+  "status": "PASS"
+}

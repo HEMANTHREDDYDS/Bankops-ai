@@ -1,0 +1,278 @@
+{
+  "phase": "22.6-22.10",
+  "run_id": "23b86ba450cf4009b857a56ec5bfad7a",
+  "framework": "LangGraph",
+  "rag_investigations": 3,
+  "citation_validation_passed": 3,
+  "human_review_required": 3,
+  "factual_quality_certified": false,
+  "recovery_executed": false,
+  "investigations": [
+    {
+      "incident_type": "DUPLICATE_TRANSACTION",
+      "investigation": {
+        "incident": {
+          "incident_id": "ac1eaf0159e78234308038ddceed18cd84c884ab80628f40b138a70330edd06e",
+          "incident_type": "DUPLICATE_TRANSACTION",
+          "origin": "CONTROLLED_TEST",
+          "severity": "CRITICAL",
+          "incident_status": "INVESTIGATING",
+          "evidence_type": "KNOWN_TEST_INJECTION",
+          "root_cause_hypothesis": "Duplicate transaction deliberately injected",
+          "recommended_action": "Verify payload identity before deduplication",
+          "observed_value": 1,
+          "expected_value": 0,
+          "metric_unit": "RECORDS",
+          "affected_records": 1,
+          "gross_exposure_pence": null,
+          "execution_policy": "RECOMMENDATION_ONLY"
+        },
+        "route": "data_quality",
+        "trace": [
+          "supervisor",
+          "data_quality",
+          "root_cause",
+          "recovery",
+          "governance"
+        ],
+        "specialist": {
+          "affected_records": 1,
+          "observed_value": 1,
+          "metric_unit": "RECORDS"
+        },
+        "root_cause": {
+          "hypothesis": "Duplicate transaction deliberately injected",
+          "evidence_type": "KNOWN_TEST_INJECTION",
+          "recommended_action": "Verify payload identity before deduplication",
+          "mode": "LLM_ASSISTED",
+          "model_analysis": {
+            "incident_type": "DUPLICATE_TRANSACTION",
+            "evidence_type": "KNOWN_TEST_INJECTION",
+            "assessment": "The incident is classified as a Duplicate Transaction originating from a controlled test injection. An expected duplicate field existed during the controlled test, and the incident report indicates 1 affected record was observed and 0 expected duplicates \u2013 confirming the duplication was intentional. The controlled recovery experiment (RECOVERY\u2011DUPLICATE_TRANSACTION) shows that deduplicating identical transactions removed the affected record without any financial difference, confirming the remediation path. The runbook (RUNBOOK\u2011DUPLICATE_TRANSACTION) explicitly recommends verifying payload identity before deduplication and advises a dry\u2011run by default. Therefore, the hypothesis that a duplicate transaction was deliberately injected is supported by the evidence. The recommendation is to continue verifying payload identity before applying deduplication actions, and to perform a dry\u2011run unless operational review clears a full rollback."
+          }
+        },
+        "recovery_plan": {
+          "incident_type": "DUPLICATE_TRANSACTION",
+          "origin": "CONTROLLED_TEST",
+          "target": "bankops.incidents.recovery_agent_proposal",
+          "decision": "DRY_RUN",
+          "action": "DEDUPLICATE_IDENTICAL",
+          "risk": "LOW",
+          "reason": "NO_EXECUTION_REQUESTED"
+        },
+        "governance": {
+          "execution_allowed": false,
+          "approval_required": false,
+          "decision": "DRY_RUN",
+          "status": "PASS"
+        }
+      },
+      "rag_analysis": {
+        "incident_type": "DUPLICATE_TRANSACTION",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "assessment": "The incident is classified as a Duplicate Transaction originating from a controlled test injection. An expected duplicate field existed during the controlled test, and the incident report indicates 1 affected record was observed and 0 expected duplicates \u2013 confirming the duplication was intentional. The controlled recovery experiment (RECOVERY\u2011DUPLICATE_TRANSACTION) shows that deduplicating identical transactions removed the affected record without any financial difference, confirming the remediation path. The runbook (RUNBOOK\u2011DUPLICATE_TRANSACTION) explicitly recommends verifying payload identity before deduplication and advises a dry\u2011run by default. Therefore, the hypothesis that a duplicate transaction was deliberately injected is supported by the evidence. The recommendation is to continue verifying payload identity before applying deduplication actions, and to perform a dry\u2011run unless operational review clears a full rollback.",
+        "citations": [
+          "RECOVERY-DUPLICATE_TRANSACTION",
+          "RUNBOOK-DUPLICATE_TRANSACTION"
+        ],
+        "retrieved_documents": [
+          {
+            "document_id": "RECOVERY-DUPLICATE_TRANSACTION",
+            "incident_type": "DUPLICATE_TRANSACTION",
+            "document_type": "RECOVERY_EXPERIMENT",
+            "evidence_level": "VERIFIED_CONTROLLED_RECOVERY",
+            "source": "docs/evidence/phase_20_recovery_results.json",
+            "text": "DUPLICATE TRANSACTION controlled recovery. Action: DEDUPLICATE IDENTICAL. Affected records: 1. Recovered records: 100. Financial difference: 0 pence. Synthetic recovery validated successfully.",
+            "similarity_score": 0.8460125709477471
+          },
+          {
+            "document_id": "RUNBOOK-DUPLICATE_TRANSACTION",
+            "incident_type": "DUPLICATE_TRANSACTION",
+            "document_type": "RUNBOOK",
+            "evidence_level": "APPROVED_POLICY_DEFINITION",
+            "source": "configs/recovery_runbooks.yaml",
+            "text": "DUPLICATE TRANSACTION recovery runbook. Action: DEDUPLICATE IDENTICAL. Risk: LOW. Recommendation: Verify payload identity before deduplication. Dry-run by default. Operational actions require review.",
+            "similarity_score": 0.7857892966396829
+          }
+        ],
+        "human_review_required": true,
+        "execution_authorized": false
+      }
+    },
+    {
+      "incident_type": "MISSING_SETTLEMENT",
+      "investigation": {
+        "incident": {
+          "incident_id": "3b6d803b2f9c5052e1133b4940003e22e5e138069d63479c3b6421e21584fbd3",
+          "incident_type": "MISSING_SETTLEMENT",
+          "origin": "SYNTHETIC_SLA",
+          "severity": "HIGH",
+          "incident_status": "OPEN",
+          "evidence_type": "HYPOTHESIS",
+          "root_cause_hypothesis": "Approved payment has no settlement within SLA",
+          "recommended_action": "Check settlement ingestion and payment reconciliation",
+          "observed_value": 88,
+          "expected_value": 0,
+          "metric_unit": "RECORDS",
+          "affected_records": 88,
+          "gross_exposure_pence": 1225209,
+          "execution_policy": "RECOMMENDATION_ONLY"
+        },
+        "route": "financial",
+        "trace": [
+          "supervisor",
+          "financial",
+          "root_cause",
+          "recovery",
+          "governance"
+        ],
+        "specialist": {
+          "affected_records": 88,
+          "gross_exposure_pence": 1225209,
+          "observed_value": 88,
+          "metric_unit": "RECORDS",
+          "confirmed_loss": false
+        },
+        "root_cause": {
+          "hypothesis": "Approved payment has no settlement within SLA",
+          "evidence_type": "HYPOTHESIS",
+          "recommended_action": "Check settlement ingestion and payment reconciliation",
+          "mode": "LLM_ASSISTED",
+          "model_analysis": {
+            "incident_type": "MISSING_SETTLEMENT",
+            "evidence_type": "HYPOTHESIS",
+            "assessment": "The incident report indicates 88 settlement\u2011absent records, with a gross exposure of 1,225,209\u202fpence, and the root\u2011cause hypothesis states that an approved payment failed to enter the settlement system within the SLA. The only available evidence is the approved runbook for \"MISSING SETTLEMENT\" (document ID RUNBOOK-MISSING_SETTLEMENT). This runbook explicitly recommends investigating settlement ingestion and payment reconciliation, noting the risk is manual and operational actions require review. No experimental or confirmed loss evidence has been provided; therefore the hypothesis remains unverified. Recommended next steps are to audit the settlement ingestion pipeline logs for errors or delays, cross\u2011check the payment records against reconciliation reports, and verify whether any manual interventions are required. Document results and update the incident state accordingly."
+          }
+        },
+        "recovery_plan": {
+          "incident_type": "MISSING_SETTLEMENT",
+          "origin": "SYNTHETIC_SLA",
+          "target": "bankops.incidents.recovery_agent_proposal",
+          "decision": "RECOMMEND_ONLY",
+          "action": "INVESTIGATE_SETTLEMENT",
+          "risk": "MANUAL",
+          "reason": "MANUAL_INVESTIGATION_REQUIRED"
+        },
+        "governance": {
+          "execution_allowed": false,
+          "approval_required": false,
+          "decision": "RECOMMEND_ONLY",
+          "status": "PASS"
+        }
+      },
+      "rag_analysis": {
+        "incident_type": "MISSING_SETTLEMENT",
+        "evidence_type": "HYPOTHESIS",
+        "assessment": "The incident report indicates 88 settlement\u2011absent records, with a gross exposure of 1,225,209\u202fpence, and the root\u2011cause hypothesis states that an approved payment failed to enter the settlement system within the SLA. The only available evidence is the approved runbook for \"MISSING SETTLEMENT\" (document ID RUNBOOK-MISSING_SETTLEMENT). This runbook explicitly recommends investigating settlement ingestion and payment reconciliation, noting the risk is manual and operational actions require review. No experimental or confirmed loss evidence has been provided; therefore the hypothesis remains unverified. Recommended next steps are to audit the settlement ingestion pipeline logs for errors or delays, cross\u2011check the payment records against reconciliation reports, and verify whether any manual interventions are required. Document results and update the incident state accordingly.",
+        "citations": [
+          "RUNBOOK-MISSING_SETTLEMENT"
+        ],
+        "retrieved_documents": [
+          {
+            "document_id": "RUNBOOK-MISSING_SETTLEMENT",
+            "incident_type": "MISSING_SETTLEMENT",
+            "document_type": "RUNBOOK",
+            "evidence_level": "APPROVED_POLICY_DEFINITION",
+            "source": "configs/recovery_runbooks.yaml",
+            "text": "MISSING SETTLEMENT recovery runbook. Action: INVESTIGATE SETTLEMENT. Risk: MANUAL. Recommendation: Check settlement ingestion and payment reconciliation. Dry-run by default. Operational actions require review.",
+            "similarity_score": 0.8185544813241156
+          }
+        ],
+        "human_review_required": true,
+        "execution_authorized": false
+      }
+    },
+    {
+      "incident_type": "STALE",
+      "investigation": {
+        "incident": {
+          "incident_id": "f4712a62b1488d9fbc82d53571a55969445cda001b66b55383f1e950bde7382b",
+          "incident_type": "STALE",
+          "origin": "SYNTHETIC_FRESHNESS",
+          "severity": "HIGH",
+          "incident_status": "OPEN",
+          "evidence_type": "HYPOTHESIS",
+          "root_cause_hypothesis": "Source freshness threshold breached",
+          "recommended_action": "Inspect upstream delivery and ingestion timestamps",
+          "observed_value": 3979,
+          "expected_value": 900,
+          "metric_unit": "SECONDS",
+          "affected_records": null,
+          "gross_exposure_pence": null,
+          "execution_policy": "RECOMMENDATION_ONLY"
+        },
+        "route": "monitoring",
+        "trace": [
+          "supervisor",
+          "monitoring",
+          "root_cause",
+          "recovery",
+          "governance"
+        ],
+        "specialist": {
+          "observed_seconds": 3979,
+          "threshold_seconds": 900,
+          "synthetic_clock": true
+        },
+        "root_cause": {
+          "hypothesis": "Source freshness threshold breached",
+          "evidence_type": "HYPOTHESIS",
+          "recommended_action": "Inspect upstream delivery and ingestion timestamps",
+          "mode": "LLM_ASSISTED",
+          "model_analysis": {
+            "incident_type": "STALE",
+            "evidence_type": "HYPOTHESIS",
+            "assessment": "The reported observed value (3,979\u202fseconds) exceeds the expected threshold of 900\u202fseconds, indicating that the data source freshness has drifted beyond the defined limit. Both the incident record and the attached runbook confirm that the source freshness threshold breach is the current hypothesis. However, actual verification of the timestamp data has not yet been performed, and the observed value in the original incident record differs from that in the retrieved evidence (21,581\u202fseconds vs 3,979\u202fseconds). Consequently, while the hypothesis is plausible, definitive confirmation requires inspecting the upstream delivery and ingestion timestamps as suggested in the runbook and incident recommendation. No controlled\u2011test recovery has been executed to support a conclusive root cause."
+          }
+        },
+        "recovery_plan": {
+          "incident_type": "STALE",
+          "origin": "SYNTHETIC_FRESHNESS",
+          "target": "bankops.incidents.recovery_agent_proposal",
+          "decision": "RECOMMEND_ONLY",
+          "action": "INVESTIGATE_FRESHNESS",
+          "risk": "MANUAL",
+          "reason": "MANUAL_INVESTIGATION_REQUIRED"
+        },
+        "governance": {
+          "execution_allowed": false,
+          "approval_required": false,
+          "decision": "RECOMMEND_ONLY",
+          "status": "PASS"
+        }
+      },
+      "rag_analysis": {
+        "incident_type": "STALE",
+        "evidence_type": "HYPOTHESIS",
+        "assessment": "The reported observed value (3,979\u202fseconds) exceeds the expected threshold of 900\u202fseconds, indicating that the data source freshness has drifted beyond the defined limit. Both the incident record and the attached runbook confirm that the source freshness threshold breach is the current hypothesis. However, actual verification of the timestamp data has not yet been performed, and the observed value in the original incident record differs from that in the retrieved evidence (21,581\u202fseconds vs 3,979\u202fseconds). Consequently, while the hypothesis is plausible, definitive confirmation requires inspecting the upstream delivery and ingestion timestamps as suggested in the runbook and incident recommendation. No controlled\u2011test recovery has been executed to support a conclusive root cause.",
+        "citations": [
+          "INC-deb62f85dbe44c0b",
+          "RUNBOOK-STALE"
+        ],
+        "retrieved_documents": [
+          {
+            "document_id": "INC-deb62f85dbe44c0b",
+            "incident_type": "STALE",
+            "document_type": "INCIDENT",
+            "evidence_level": "HYPOTHESIS",
+            "source": "docs/evidence/phase_21_incident_context.json",
+            "text": "STALE. Severity: HIGH. Evidence type: HYPOTHESIS. Hypothesis: Source freshness threshold breached. Observed: 21581 SECONDS. Recommendation: Inspect upstream delivery and ingestion timestamps.",
+            "similarity_score": 0.8432399378966655
+          },
+          {
+            "document_id": "RUNBOOK-STALE",
+            "incident_type": "STALE",
+            "document_type": "RUNBOOK",
+            "evidence_level": "APPROVED_POLICY_DEFINITION",
+            "source": "configs/recovery_runbooks.yaml",
+            "text": "STALE recovery runbook. Action: INVESTIGATE FRESHNESS. Risk: MANUAL. Recommendation: Inspect upstream delivery and ingestion timestamps. Dry-run by default. Operational actions require review.",
+            "similarity_score": 0.810299934044523
+          }
+        ],
+        "human_review_required": true,
+        "execution_authorized": false
+      }
+    }
+  ],
+  "status": "PASS"
+}

@@ -378,3 +378,9 @@ Implemented recovery runbooks, safety policies, simulated approvals, controlled 
 ## Phase 21 — Agentic AI Integration
 
 Implemented LangGraph orchestration, specialist routing, hosted LLM investigation, recovery policy integration and agent safety evaluation.
+
+## Phase 22 - Incident Memory and RAG
+
+Implemented persistent semantic memory, cosine similarity retrieval,
+historical evidence grounding, citation validation and advisory-only
+RAG investigations. Human review remains mandatory.

@@ -236,3 +236,13 @@ See [Automated Recovery](docs/automated_recovery.md).
 - Model response validation and human review.
 
 See [Agentic AI Architecture](docs/agentic_ai_architecture.md).
+
+## Incident Memory and Retrieval-Augmented Generation
+
+- Persistent semantic incident memory with 25 knowledge documents
+- Databricks embeddings with 1,024 dimensions
+- 100% Hit@3 across 10 curated retrieval queries
+- LangGraph RAG-assisted incident investigation
+- Evidence citation validation and human-review safeguards
+
+See [Incident Memory](docs/incident_memory.md).

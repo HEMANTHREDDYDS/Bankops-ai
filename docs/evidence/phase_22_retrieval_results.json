@@ -1,0 +1,183 @@
+{
+  "phase": "22.1-22.5",
+  "run_id": "0344888f5bbb427f948cca5cf34d5e39",
+  "embedding_model": "databricks-gte-large-en",
+  "knowledge_documents": 25,
+  "document_distribution": {
+    "INCIDENT": 10,
+    "RUNBOOK": 10,
+    "RECOVERY_EXPERIMENT": 5
+  },
+  "embedding_dimensions": 1024,
+  "retrieval_queries": 10,
+  "top_1_hits": 8,
+  "top_3_hits": 10,
+  "hit_at_3_percent": 100.0,
+  "mrr_at_3": 0.8833,
+  "unreviewed_llm_documents": 0,
+  "corpus_checksum": "45b181b7287c73007b25ea5be78deb7c0cc96c399c71c2addcedf68f7dad727f",
+  "persistent_index": "/Volumes/bankops/governance/contracts/incident_memory/incident_index_0344888f5bbb427f948cca5cf34d5e39.json",
+  "evaluations": [
+    {
+      "question": "The same banking transaction arrived twice",
+      "expected_incident": "DUPLICATE_TRANSACTION",
+      "retrieved_categories": [
+        "DUPLICATE_TRANSACTION",
+        "DUPLICATE_TRANSACTION",
+        "FINANCIAL_RECONCILIATION_FAILURE"
+      ],
+      "retrieved_document_ids": [
+        "RECOVERY-DUPLICATE_TRANSACTION",
+        "INC-ac1eaf0159e78234",
+        "INC-e980b7fdfc00dc0a"
+      ],
+      "rank": 1,
+      "hit_at_3": true
+    },
+    {
+      "question": "A payment transaction has no monetary amount",
+      "expected_incident": "MISSING_REQUIRED_AMOUNT",
+      "retrieved_categories": [
+        "MISSING_SETTLEMENT",
+        "FINANCIAL_RECONCILIATION_FAILURE",
+        "MISSING_REQUIRED_AMOUNT"
+      ],
+      "retrieved_document_ids": [
+        "INC-3b6d803b2f9c5052",
+        "INC-e980b7fdfc00dc0a",
+        "RECOVERY-MISSING_REQUIRED_AMOUNT"
+      ],
+      "rank": 3,
+      "hit_at_3": true
+    },
+    {
+      "question": "Transaction references a nonexistent account",
+      "expected_incident": "ORPHAN_ACCOUNT",
+      "retrieved_categories": [
+        "FINANCIAL_RECONCILIATION_FAILURE",
+        "ORPHAN_ACCOUNT",
+        "ORPHAN_ACCOUNT"
+      ],
+      "retrieved_document_ids": [
+        "INC-e980b7fdfc00dc0a",
+        "RECOVERY-ORPHAN_ACCOUNT",
+        "INC-ea819dd9ec1b560e"
+      ],
+      "rank": 2,
+      "hit_at_3": true
+    },
+    {
+      "question": "Some expected source records are missing",
+      "expected_incident": "SOURCE_VOLUME_MISMATCH",
+      "retrieved_categories": [
+        "SOURCE_VOLUME_MISMATCH",
+        "SOURCE_VOLUME_MISMATCH",
+        "SOURCE_VOLUME_MISMATCH"
+      ],
+      "retrieved_document_ids": [
+        "INC-a54524eec36b86cb",
+        "RUNBOOK-SOURCE_VOLUME_MISMATCH",
+        "RECOVERY-SOURCE_VOLUME_MISMATCH"
+      ],
+      "rank": 1,
+      "hit_at_3": true
+    },
+    {
+      "question": "Source and target monetary totals disagree",
+      "expected_incident": "FINANCIAL_RECONCILIATION_FAILURE",
+      "retrieved_categories": [
+        "FINANCIAL_RECONCILIATION_FAILURE",
+        "SOURCE_VOLUME_MISMATCH",
+        "SOURCE_VOLUME_MISMATCH"
+      ],
+      "retrieved_document_ids": [
+        "INC-e980b7fdfc00dc0a",
+        "INC-a54524eec36b86cb",
+        "RECOVERY-SOURCE_VOLUME_MISMATCH"
+      ],
+      "rank": 1,
+      "hit_at_3": true
+    },
+    {
+      "question": "Approved card payment has no settlement",
+      "expected_incident": "MISSING_SETTLEMENT",
+      "retrieved_categories": [
+        "MISSING_SETTLEMENT",
+        "MISSING_SETTLEMENT",
+        "SETTLEMENT_SLA_BREACH"
+      ],
+      "retrieved_document_ids": [
+        "INC-3b6d803b2f9c5052",
+        "RUNBOOK-MISSING_SETTLEMENT",
+        "INC-1c4b24555613eae0"
+      ],
+      "rank": 1,
+      "hit_at_3": true
+    },
+    {
+      "question": "Pending settlement exceeded its deadline",
+      "expected_incident": "SETTLEMENT_SLA_BREACH",
+      "retrieved_categories": [
+        "SETTLEMENT_SLA_BREACH",
+        "MISSING_SETTLEMENT",
+        "SETTLEMENT_FAILED"
+      ],
+      "retrieved_document_ids": [
+        "INC-1c4b24555613eae0",
+        "INC-3b6d803b2f9c5052",
+        "RUNBOOK-SETTLEMENT_FAILED"
+      ],
+      "rank": 1,
+      "hit_at_3": true
+    },
+    {
+      "question": "Settlement processing failed",
+      "expected_incident": "SETTLEMENT_FAILED",
+      "retrieved_categories": [
+        "SETTLEMENT_FAILED",
+        "SETTLEMENT_FAILED",
+        "MISSING_SETTLEMENT"
+      ],
+      "retrieved_document_ids": [
+        "RUNBOOK-SETTLEMENT_FAILED",
+        "INC-50e39a392d7a1738",
+        "RUNBOOK-MISSING_SETTLEMENT"
+      ],
+      "rank": 1,
+      "hit_at_3": true
+    },
+    {
+      "question": "Incoming source data is delayed and outdated",
+      "expected_incident": "STALE",
+      "retrieved_categories": [
+        "STALE",
+        "STALE",
+        "SOURCE_VOLUME_MISMATCH"
+      ],
+      "retrieved_document_ids": [
+        "INC-deb62f85dbe44c0b",
+        "INC-f4712a62b1488d9f",
+        "INC-a54524eec36b86cb"
+      ],
+      "rank": 1,
+      "hit_at_3": true
+    },
+    {
+      "question": "An event timestamp occurs after the evaluation clock",
+      "expected_incident": "FUTURE_EVENT",
+      "retrieved_categories": [
+        "FUTURE_EVENT",
+        "STALE",
+        "STALE"
+      ],
+      "retrieved_document_ids": [
+        "RUNBOOK-FUTURE_EVENT",
+        "INC-deb62f85dbe44c0b",
+        "INC-f4712a62b1488d9f"
+      ],
+      "rank": 1,
+      "hit_at_3": true
+    }
+  ],
+  "status": "PASS"
+}

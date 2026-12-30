@@ -1,0 +1,3 @@
+fastapi==0.170.6
+uvicorn==0.58.0
+httpx==0.29.0

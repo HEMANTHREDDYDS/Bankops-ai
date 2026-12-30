@@ -1,0 +1,123 @@
+{
+  "phase": "24.1-24.10",
+  "run_id": "ee1f3608988a41c68e8ae5f18eab2d6a",
+  "framework": "FastAPI",
+  "test_transport": "IN_PROCESS_HTTP",
+  "api_endpoints": 9,
+  "total_requests_validated": 17,
+  "successful_requests": 10,
+  "rejected_requests": 7,
+  "authentication": "PASS",
+  "fail_closed_configuration": "PASS",
+  "input_validation": "PASS",
+  "langgraph_integration": "PASS",
+  "rag_evidence_integration": "PASS",
+  "recovery_execution_enabled": false,
+  "unauthorized_recovery_executions": 0,
+  "data_source": "VERSIONED_SYNTHETIC_EVIDENCE",
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/overview",
+      "actual_status": 503,
+      "expected_status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/overview",
+      "actual_status": 401,
+      "expected_status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/overview",
+      "actual_status": 401,
+      "expected_status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/overview",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidents",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidents/ac1eaf0159e78234308038ddceed18cd84c884ab80628f40b138a70330edd06e",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/runbooks/DUPLICATE_TRANSACTION",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/memory/DUPLICATE_TRANSACTION",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/rag",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/incidents/ac1eaf0159e78234308038ddceed18cd84c884ab80628f40b138a70330edd06e/investigate",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidents/ac1eaf0159e78234308038ddceed18cd84c884ab80628f40b138a70330edd06e/recovery-plan",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidents/3b6d803b2f9c5052e1133b4940003e22e5e138069d63479c3b6421e21584fbd3/recovery-plan",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidents?limit=1000",
+      "actual_status": 422,
+      "expected_status": 422
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidents/INVALID",
+      "actual_status": 422,
+      "expected_status": 422
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidents/0000000000000000000000000000000000000000000000000000000000000000",
+      "actual_status": 404,
+      "expected_status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/incidents/ac1eaf0159e78234308038ddceed18cd84c884ab80628f40b138a70330edd06e/execute",
+      "actual_status": 404,
+      "expected_status": 404
+    }
+  ],
+  "status": "PASS"
+}

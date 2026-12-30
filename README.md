@@ -256,3 +256,13 @@ See [Incident Memory](docs/incident_memory.md).
 - Read-only and advisory-only recovery safeguards
 
 See [MCP Integration](docs/mcp_integration.md).
+
+## FastAPI Backend
+
+- Nine application endpoints for banking operations
+- API key authentication and request validation
+- LangGraph investigation and historical RAG integration
+- Safety-gated recovery recommendations
+- Seventeen validated HTTP requests
+
+See [Backend API](docs/backend_api.md).

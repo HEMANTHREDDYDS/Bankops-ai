@@ -358,3 +358,7 @@ Completed transaction validation, time travel, RESTORE, Change Data Feed, stream
 ## Phase 16 - Medallion Architecture
 
 Completed quality-gated Bronze-to-Silver processing and Silver-to-Gold banking analytics. Published eight Silver and six Gold tables with zero financial discrepancies.
+
+## Phase 17 — Pipeline Observability
+
+Implemented persistent monitoring, operational SLA detection, incident classification and controlled failure experiments.

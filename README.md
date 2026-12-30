@@ -190,3 +190,12 @@ See [Phase 9 documentation](docs/batch_ingestion.md).
 - 22 canonical Delta Lake tables across three layers.
 
 [Implementation details](docs/medallion_pipeline.md)
+
+## Pipeline Observability and Incident Detection
+
+- Persistent data quality and freshness monitoring.
+- Operational SLA monitoring and incident classification.
+- Controlled failure detection and replay protection.
+- Delta-based incident registry.
+
+See [Pipeline Observability](docs/pipeline_observability.md).

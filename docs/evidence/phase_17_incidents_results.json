@@ -1,0 +1,28 @@
+{
+  "phase": "17.6-17.10",
+  "run_id": "4d425571c88d4316ac0e2557f5957512",
+  "monitoring_run_id": "05f1627494bf4881850c6e125c681dcf",
+  "baseline_incident_groups": 5,
+  "controlled_scenarios": 5,
+  "controlled_scenarios_detected": 5,
+  "controlled_detection_rate_percent": 100.0,
+  "settlement_sla_hours": 48,
+  "synthetic_reference_time": "2026-12-24 23:59:59",
+  "settlement_classification": {
+    "MISSING_SETTLEMENT": 88,
+    "AWAITING_SETTLEMENT": 17,
+    "COMPLETED": 4398,
+    "SETTLEMENT_SLA_BREACH": 82,
+    "SETTLEMENT_FAILED": 46
+  },
+  "total_registered_incidents": 10,
+  "severity_distribution": {
+    "HIGH": 7,
+    "CRITICAL": 3
+  },
+  "duplicate_incidents": 0,
+  "replay_incidents_inserted": 0,
+  "original_source_versions_unchanged": true,
+  "incident_table": "bankops.incidents.medallion_incident_registry",
+  "status": "PASS"
+}

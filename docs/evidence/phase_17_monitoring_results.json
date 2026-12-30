@@ -1,0 +1,20 @@
+{
+  "phase": "17.1-17.5",
+  "run_id": "05f1627494bf4881850c6e125c681dcf",
+  "monitoring_checks": 64,
+  "passed_checks": 64,
+  "failed_checks": 0,
+  "quality_score_percent": 100.0,
+  "freshness_feeds_monitored": 3,
+  "freshness_alerts": 2,
+  "freshness_clock_mode": "SYNTHETIC_REFERENCE_TIME",
+  "health_status": "WARNING",
+  "persisted_quality_records": 64,
+  "monitoring_replay": "PASS",
+  "check_duration_seconds": 56.584,
+  "monitored_data_versions_unchanged": true,
+  "quality_table": "bankops.monitoring.medallion_quality_checks",
+  "freshness_table": "bankops.monitoring.medallion_source_freshness",
+  "health_table": "bankops.monitoring.medallion_health_runs",
+  "status": "PASS"
+}

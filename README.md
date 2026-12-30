@@ -141,3 +141,12 @@ See [Phase 9 documentation](docs/batch_ingestion.md).
 - Quarantined six unauthorized batches.
 - Recorded 12 governance audit events.
 - Reconciled 1,300 transactions with zero financial discrepancy.
+
+## Auto Loader Schema Evolution
+
+- Automatic schema inference and persistent schema tracking.
+- Rescued data preservation and checkpoint recovery.
+- 10 incompatible transactions quarantined and recovered.
+- Zero duplicates and zero financial difference.
+
+[Implementation details](docs/autoloader_schema_evolution.md)

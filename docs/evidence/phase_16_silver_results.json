@@ -1,0 +1,76 @@
+{
+  "phase": "16.1-16.5",
+  "run_id": "662fc235f03f49ff858b2b9266f02622",
+  "bronze_entities": 8,
+  "silver_entities": 8,
+  "bronze_records": 23251,
+  "silver_records": 23251,
+  "silver_record_counts": {
+    "branches": 20,
+    "customers": 1000,
+    "accounts": 2000,
+    "transactions": 10000,
+    "card_payments": 5000,
+    "loans": 500,
+    "settlements": 4526,
+    "customer_changes": 205
+  },
+  "created_tables": 8,
+  "reused_tables": 0,
+  "quality_results": {
+    "branches": {
+      "invalid_records": 0,
+      "duplicate_records": 0
+    },
+    "customers": {
+      "invalid_records": 0,
+      "duplicate_records": 0
+    },
+    "accounts": {
+      "invalid_records": 0,
+      "duplicate_records": 0
+    },
+    "transactions": {
+      "invalid_records": 0,
+      "duplicate_records": 0
+    },
+    "card_payments": {
+      "invalid_records": 0,
+      "duplicate_records": 0
+    },
+    "loans": {
+      "invalid_records": 0,
+      "duplicate_records": 0
+    },
+    "settlements": {
+      "invalid_records": 0,
+      "duplicate_records": 0
+    },
+    "customer_changes": {
+      "invalid_records": 0,
+      "duplicate_records": 0
+    }
+  },
+  "foreign_keys_validated": 6,
+  "financial_exceptions": 0,
+  "controlled_test_records": 104,
+  "controlled_quarantined_records": 4,
+  "controlled_accepted_records": 100,
+  "bronze_amount_pence": 497476727,
+  "silver_amount_pence": 497476727,
+  "financial_difference_pence": 0,
+  "quality_gate": "PASS",
+  "source_versions": {
+    "branches": 1,
+    "customers": 1,
+    "accounts": 1,
+    "transactions": 1,
+    "card_payments": 1,
+    "loans": 1,
+    "settlements": 1,
+    "customer_changes": 1
+  },
+  "original_bronze_versions_unchanged": true,
+  "quarantine_table": "bankops.quarantine.silver_quality_test_662fc235f03f49ff858b2b9266f02622",
+  "status": "PASS"
+}

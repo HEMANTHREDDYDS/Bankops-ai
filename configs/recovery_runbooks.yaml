@@ -1,0 +1,44 @@
+version: "1.0.0"
+synthetic_only: true
+dry_run_default: true
+
+runbooks:
+  DUPLICATE_TRANSACTION:
+    action: DEDUPLICATE_IDENTICAL
+    risk: LOW
+
+  MISSING_REQUIRED_AMOUNT:
+    action: RESTORE_TRUSTED_RECORD
+    risk: HIGH
+
+  ORPHAN_ACCOUNT:
+    action: RESTORE_TRUSTED_REFERENCE
+    risk: HIGH
+
+  SOURCE_VOLUME_MISMATCH:
+    action: REPLAY_MISSING_RECORDS
+    risk: MEDIUM
+
+  FINANCIAL_RECONCILIATION_FAILURE:
+    action: RECONCILE_TRUSTED_SOURCE
+    risk: HIGH
+
+  MISSING_SETTLEMENT:
+    action: INVESTIGATE_SETTLEMENT
+    risk: MANUAL
+
+  SETTLEMENT_SLA_BREACH:
+    action: INVESTIGATE_SETTLEMENT
+    risk: MANUAL
+
+  SETTLEMENT_FAILED:
+    action: REVIEW_SETTLEMENT_RETRY
+    risk: MANUAL
+
+  STALE:
+    action: INVESTIGATE_FRESHNESS
+    risk: MANUAL
+
+  FUTURE_EVENT:
+    action: INVESTIGATE_TIMESTAMP
+    risk: MANUAL

@@ -1,0 +1,60 @@
+{
+  "phase": "20.6-20.10",
+  "run_id": "bfc69dc3109545fa849023e422da116e",
+  "approval_mode": "SIMULATED_APPROVAL",
+  "recovery_scenarios": 5,
+  "successful_recoveries": 5,
+  "recovery_success_rate_percent": 100.0,
+  "high_risk_actions_blocked_without_approval": 3,
+  "manual_recommendations_not_executed": 5,
+  "total_affected_records": 9,
+  "total_recovered_records": 500,
+  "duplicate_recovered_records": 0,
+  "replay_records_inserted": 0,
+  "financial_difference_pence": 0,
+  "original_source_versions_unchanged": true,
+  "recovery_target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+  "scenario_results": [
+    {
+      "scenario": "DUPLICATE_TRANSACTION",
+      "affected_records": 1,
+      "corrupted_records": 101,
+      "recovered_records": 100,
+      "financial_difference_pence": 0,
+      "status": "PASS"
+    },
+    {
+      "scenario": "MISSING_REQUIRED_AMOUNT",
+      "affected_records": 1,
+      "corrupted_records": 100,
+      "recovered_records": 100,
+      "financial_difference_pence": 0,
+      "status": "PASS"
+    },
+    {
+      "scenario": "ORPHAN_ACCOUNT",
+      "affected_records": 1,
+      "corrupted_records": 100,
+      "recovered_records": 100,
+      "financial_difference_pence": 0,
+      "status": "PASS"
+    },
+    {
+      "scenario": "SOURCE_VOLUME_MISMATCH",
+      "affected_records": 5,
+      "corrupted_records": 95,
+      "recovered_records": 100,
+      "financial_difference_pence": 0,
+      "status": "PASS"
+    },
+    {
+      "scenario": "FINANCIAL_RECONCILIATION_FAILURE",
+      "affected_records": 1,
+      "corrupted_records": 100,
+      "recovered_records": 100,
+      "financial_difference_pence": 0,
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

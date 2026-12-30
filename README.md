@@ -217,3 +217,12 @@ See [Incident Management](docs/incident_management.md).
 - Configurable daily scheduling.
 
 See [Workflow Orchestration](docs/workflow_orchestration.md).
+
+## Automated Recovery and Runbooks
+
+- Configuration-driven recovery runbook selection.
+- Dry-run planning and simulated approval protection.
+- Controlled synthetic recovery execution.
+- Financial reconciliation and replay protection.
+
+See [Automated Recovery](docs/automated_recovery.md).

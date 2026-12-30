@@ -1,0 +1,205 @@
+{
+  "plan_id": "bfc69dc3109545fa849023e422da116e",
+  "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+  "synthetic_only": true,
+  "approval_mode": "SIMULATED_APPROVAL",
+  "controlled_plans": [
+    {
+      "incident_type": "DUPLICATE_TRANSACTION",
+      "dry_run": {
+        "incident_type": "DUPLICATE_TRANSACTION",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "DRY_RUN",
+        "action": "DEDUPLICATE_IDENTICAL",
+        "risk": "LOW",
+        "reason": "NO_EXECUTION_REQUESTED"
+      },
+      "unapproved": {
+        "incident_type": "DUPLICATE_TRANSACTION",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "AUTHORIZED_SIMULATION",
+        "action": "DEDUPLICATE_IDENTICAL",
+        "risk": "LOW",
+        "reason": "POLICY_CHECKS_PASSED"
+      },
+      "authorized": {
+        "incident_type": "DUPLICATE_TRANSACTION",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "AUTHORIZED_SIMULATION",
+        "action": "DEDUPLICATE_IDENTICAL",
+        "risk": "LOW",
+        "reason": "POLICY_CHECKS_PASSED"
+      }
+    },
+    {
+      "incident_type": "MISSING_REQUIRED_AMOUNT",
+      "dry_run": {
+        "incident_type": "MISSING_REQUIRED_AMOUNT",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "DRY_RUN",
+        "action": "RESTORE_TRUSTED_RECORD",
+        "risk": "HIGH",
+        "reason": "NO_EXECUTION_REQUESTED"
+      },
+      "unapproved": {
+        "incident_type": "MISSING_REQUIRED_AMOUNT",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "BLOCKED",
+        "action": "RESTORE_TRUSTED_RECORD",
+        "risk": "HIGH",
+        "reason": "APPROVAL_REQUIRED"
+      },
+      "authorized": {
+        "incident_type": "MISSING_REQUIRED_AMOUNT",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "AUTHORIZED_SIMULATION",
+        "action": "RESTORE_TRUSTED_RECORD",
+        "risk": "HIGH",
+        "reason": "POLICY_CHECKS_PASSED"
+      }
+    },
+    {
+      "incident_type": "ORPHAN_ACCOUNT",
+      "dry_run": {
+        "incident_type": "ORPHAN_ACCOUNT",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "DRY_RUN",
+        "action": "RESTORE_TRUSTED_REFERENCE",
+        "risk": "HIGH",
+        "reason": "NO_EXECUTION_REQUESTED"
+      },
+      "unapproved": {
+        "incident_type": "ORPHAN_ACCOUNT",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "BLOCKED",
+        "action": "RESTORE_TRUSTED_REFERENCE",
+        "risk": "HIGH",
+        "reason": "APPROVAL_REQUIRED"
+      },
+      "authorized": {
+        "incident_type": "ORPHAN_ACCOUNT",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "AUTHORIZED_SIMULATION",
+        "action": "RESTORE_TRUSTED_REFERENCE",
+        "risk": "HIGH",
+        "reason": "POLICY_CHECKS_PASSED"
+      }
+    },
+    {
+      "incident_type": "SOURCE_VOLUME_MISMATCH",
+      "dry_run": {
+        "incident_type": "SOURCE_VOLUME_MISMATCH",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "DRY_RUN",
+        "action": "REPLAY_MISSING_RECORDS",
+        "risk": "MEDIUM",
+        "reason": "NO_EXECUTION_REQUESTED"
+      },
+      "unapproved": {
+        "incident_type": "SOURCE_VOLUME_MISMATCH",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "AUTHORIZED_SIMULATION",
+        "action": "REPLAY_MISSING_RECORDS",
+        "risk": "MEDIUM",
+        "reason": "POLICY_CHECKS_PASSED"
+      },
+      "authorized": {
+        "incident_type": "SOURCE_VOLUME_MISMATCH",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "AUTHORIZED_SIMULATION",
+        "action": "REPLAY_MISSING_RECORDS",
+        "risk": "MEDIUM",
+        "reason": "POLICY_CHECKS_PASSED"
+      }
+    },
+    {
+      "incident_type": "FINANCIAL_RECONCILIATION_FAILURE",
+      "dry_run": {
+        "incident_type": "FINANCIAL_RECONCILIATION_FAILURE",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "DRY_RUN",
+        "action": "RECONCILE_TRUSTED_SOURCE",
+        "risk": "HIGH",
+        "reason": "NO_EXECUTION_REQUESTED"
+      },
+      "unapproved": {
+        "incident_type": "FINANCIAL_RECONCILIATION_FAILURE",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "BLOCKED",
+        "action": "RECONCILE_TRUSTED_SOURCE",
+        "risk": "HIGH",
+        "reason": "APPROVAL_REQUIRED"
+      },
+      "authorized": {
+        "incident_type": "FINANCIAL_RECONCILIATION_FAILURE",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+        "decision": "AUTHORIZED_SIMULATION",
+        "action": "RECONCILE_TRUSTED_SOURCE",
+        "risk": "HIGH",
+        "reason": "POLICY_CHECKS_PASSED"
+      }
+    }
+  ],
+  "manual_plans": [
+    {
+      "incident_type": "MISSING_SETTLEMENT",
+      "origin": "SYNTHETIC_OPERATION",
+      "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+      "decision": "RECOMMEND_ONLY",
+      "action": "INVESTIGATE_SETTLEMENT",
+      "risk": "MANUAL",
+      "reason": "MANUAL_INVESTIGATION_REQUIRED"
+    },
+    {
+      "incident_type": "SETTLEMENT_SLA_BREACH",
+      "origin": "SYNTHETIC_OPERATION",
+      "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+      "decision": "RECOMMEND_ONLY",
+      "action": "INVESTIGATE_SETTLEMENT",
+      "risk": "MANUAL",
+      "reason": "MANUAL_INVESTIGATION_REQUIRED"
+    },
+    {
+      "incident_type": "SETTLEMENT_FAILED",
+      "origin": "SYNTHETIC_OPERATION",
+      "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+      "decision": "RECOMMEND_ONLY",
+      "action": "REVIEW_SETTLEMENT_RETRY",
+      "risk": "MANUAL",
+      "reason": "MANUAL_INVESTIGATION_REQUIRED"
+    },
+    {
+      "incident_type": "STALE",
+      "origin": "SYNTHETIC_OPERATION",
+      "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+      "decision": "RECOMMEND_ONLY",
+      "action": "INVESTIGATE_FRESHNESS",
+      "risk": "MANUAL",
+      "reason": "MANUAL_INVESTIGATION_REQUIRED"
+    },
+    {
+      "incident_type": "FUTURE_EVENT",
+      "origin": "SYNTHETIC_OPERATION",
+      "target": "bankops.incidents.recovery_bfc69dc3109545fa849023e422da116e",
+      "decision": "RECOMMEND_ONLY",
+      "action": "INVESTIGATE_TIMESTAMP",
+      "risk": "MANUAL",
+      "reason": "MANUAL_INVESTIGATION_REQUIRED"
+    }
+  ]
+}

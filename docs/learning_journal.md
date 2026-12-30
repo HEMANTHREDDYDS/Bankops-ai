@@ -370,3 +370,7 @@ Implemented incident lifecycle validation, persistent audit history, root cause 
 ## Phase 19 — Workflow Orchestration
 
 Implemented Databricks Jobs, task dependencies, retry policies, controlled failures, workflow recovery and persistent audit validation.
+
+## Phase 20 — Automated Recovery
+
+Implemented recovery runbooks, safety policies, simulated approvals, controlled recovery execution and financial reconciliation.

@@ -1,0 +1,12 @@
+{
+  "phase": "20.1-20.5",
+  "registered_runbooks": 10,
+  "decision_distribution": {
+    "DRY_RUN": 5,
+    "RECOMMEND_ONLY": 5
+  },
+  "dry_run_default": true,
+  "synthetic_only": true,
+  "actual_recovery_actions_executed": 0,
+  "status": "PASS"
+}

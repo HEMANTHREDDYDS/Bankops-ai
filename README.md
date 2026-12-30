@@ -170,3 +170,13 @@ See [Phase 9 documentation](docs/batch_ingestion.md).
 - Persistent CDC audit and quarantine evidence.
 
 [Implementation details](docs/change_data_capture.md)
+
+## Advanced Delta Lake Operations
+
+- ACID transaction behavior and financial constraints.
+- Delta versioning, time travel and controlled rollback.
+- Change Data Feed and incremental replication.
+- Streaming archival and checkpoint replay protection.
+- Verified file compaction with zero financial discrepancies.
+
+[Implementation details](docs/delta_lake_operations.md)

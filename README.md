@@ -226,3 +226,13 @@ See [Workflow Orchestration](docs/workflow_orchestration.md).
 - Financial reconciliation and replay protection.
 
 See [Automated Recovery](docs/automated_recovery.md).
+
+## Agentic AI Investigation Platform
+
+- LangGraph orchestration with seven specialist agent roles.
+- Databricks-hosted GPT-OSS 20B integration.
+- Evidence-based incident investigation.
+- Deterministic recovery policy and governance controls.
+- Model response validation and human review.
+
+See [Agentic AI Architecture](docs/agentic_ai_architecture.md).

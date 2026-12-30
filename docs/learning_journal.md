@@ -374,3 +374,7 @@ Implemented Databricks Jobs, task dependencies, retry policies, controlled failu
 ## Phase 20 — Automated Recovery
 
 Implemented recovery runbooks, safety policies, simulated approvals, controlled recovery execution and financial reconciliation.
+
+## Phase 21 — Agentic AI Integration
+
+Implemented LangGraph orchestration, specialist routing, hosted LLM investigation, recovery policy integration and agent safety evaluation.

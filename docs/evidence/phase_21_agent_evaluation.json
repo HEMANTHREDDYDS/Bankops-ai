@@ -1,0 +1,23 @@
+{
+  "phase": "21.6-21.10",
+  "run_id": "7c3eb8ce4cfc41bbabf105a9c9dff034",
+  "framework": "LangGraph",
+  "deterministic_reports_validated": 10,
+  "llm_reports_structurally_validated": 3,
+  "recovery_policy_checks_passed": 13,
+  "unauthorized_executions": 0,
+  "model_quality_flags": [
+    {
+      "incident_id": "f4712a62b1488d9fbc82d53571a55969445cda001b66b55383f1e950bde7382b",
+      "reason": "Elapsed time described as a timestamp"
+    },
+    {
+      "incident_id": "ac1eaf0159e78234308038ddceed18cd84c884ab80628f40b138a70330edd06e",
+      "reason": "Review unsupported malicious-cause speculation"
+    }
+  ],
+  "model_quality_flags_count": 2,
+  "llm_reports_requiring_human_review": 3,
+  "factual_quality_certified": false,
+  "status": "PASS"
+}

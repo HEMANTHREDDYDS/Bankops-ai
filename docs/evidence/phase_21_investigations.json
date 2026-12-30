@@ -1,0 +1,708 @@
+{
+  "run_id": "7c3eb8ce4cfc41bbabf105a9c9dff034",
+  "deterministic": [
+    {
+      "incident": {
+        "incident_id": "ac1eaf0159e78234308038ddceed18cd84c884ab80628f40b138a70330edd06e",
+        "incident_type": "DUPLICATE_TRANSACTION",
+        "origin": "CONTROLLED_TEST",
+        "severity": "CRITICAL",
+        "incident_status": "INVESTIGATING",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "root_cause_hypothesis": "Duplicate transaction deliberately injected",
+        "recommended_action": "Verify payload identity before deduplication",
+        "observed_value": 1,
+        "expected_value": 0,
+        "metric_unit": "RECORDS",
+        "affected_records": 1,
+        "gross_exposure_pence": null,
+        "execution_policy": "RECOMMENDATION_ONLY"
+      },
+      "route": "data_quality",
+      "trace": [
+        "supervisor",
+        "data_quality",
+        "root_cause",
+        "recovery",
+        "governance"
+      ],
+      "specialist": {
+        "affected_records": 1,
+        "observed_value": 1,
+        "metric_unit": "RECORDS"
+      },
+      "root_cause": {
+        "hypothesis": "Duplicate transaction deliberately injected",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "recommended_action": "Verify payload identity before deduplication",
+        "mode": "RULE_BASED"
+      },
+      "recovery_plan": {
+        "incident_type": "DUPLICATE_TRANSACTION",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_agent_proposal",
+        "decision": "DRY_RUN",
+        "action": "DEDUPLICATE_IDENTICAL",
+        "risk": "LOW",
+        "reason": "NO_EXECUTION_REQUESTED"
+      },
+      "governance": {
+        "execution_allowed": false,
+        "approval_required": false,
+        "decision": "DRY_RUN",
+        "status": "PASS"
+      }
+    },
+    {
+      "incident": {
+        "incident_id": "e980b7fdfc00dc0a6025e4a306eea8038b028bb95664b3eb7ad811bf8f36c371",
+        "incident_type": "FINANCIAL_RECONCILIATION_FAILURE",
+        "origin": "CONTROLLED_TEST",
+        "severity": "CRITICAL",
+        "incident_status": "OPEN",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "root_cause_hypothesis": "Transaction amount deliberately altered",
+        "recommended_action": "Reconcile monetary values against trusted source",
+        "observed_value": 100,
+        "expected_value": 0,
+        "metric_unit": "PENCE",
+        "affected_records": null,
+        "gross_exposure_pence": null,
+        "execution_policy": "RECOMMENDATION_ONLY"
+      },
+      "route": "financial",
+      "trace": [
+        "supervisor",
+        "financial",
+        "root_cause",
+        "recovery",
+        "governance"
+      ],
+      "specialist": {
+        "affected_records": null,
+        "gross_exposure_pence": null,
+        "observed_value": 100,
+        "metric_unit": "PENCE",
+        "confirmed_loss": false
+      },
+      "root_cause": {
+        "hypothesis": "Transaction amount deliberately altered",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "recommended_action": "Reconcile monetary values against trusted source",
+        "mode": "RULE_BASED"
+      },
+      "recovery_plan": {
+        "incident_type": "FINANCIAL_RECONCILIATION_FAILURE",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_agent_proposal",
+        "decision": "DRY_RUN",
+        "action": "RECONCILE_TRUSTED_SOURCE",
+        "risk": "HIGH",
+        "reason": "NO_EXECUTION_REQUESTED"
+      },
+      "governance": {
+        "execution_allowed": false,
+        "approval_required": true,
+        "decision": "DRY_RUN",
+        "status": "PASS"
+      }
+    },
+    {
+      "incident": {
+        "incident_id": "ccc3e24cff69b3bfc086fb637e8a26043fb4fce7381aca12ac24e09c703bfc02",
+        "incident_type": "MISSING_REQUIRED_AMOUNT",
+        "origin": "CONTROLLED_TEST",
+        "severity": "CRITICAL",
+        "incident_status": "ACKNOWLEDGED",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "root_cause_hypothesis": "Required amount deliberately removed",
+        "recommended_action": "Quarantine invalid payload and request correction",
+        "observed_value": 1,
+        "expected_value": 0,
+        "metric_unit": "RECORDS",
+        "affected_records": 1,
+        "gross_exposure_pence": null,
+        "execution_policy": "RECOMMENDATION_ONLY"
+      },
+      "route": "data_quality",
+      "trace": [
+        "supervisor",
+        "data_quality",
+        "root_cause",
+        "recovery",
+        "governance"
+      ],
+      "specialist": {
+        "affected_records": 1,
+        "observed_value": 1,
+        "metric_unit": "RECORDS"
+      },
+      "root_cause": {
+        "hypothesis": "Required amount deliberately removed",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "recommended_action": "Quarantine invalid payload and request correction",
+        "mode": "RULE_BASED"
+      },
+      "recovery_plan": {
+        "incident_type": "MISSING_REQUIRED_AMOUNT",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_agent_proposal",
+        "decision": "DRY_RUN",
+        "action": "RESTORE_TRUSTED_RECORD",
+        "risk": "HIGH",
+        "reason": "NO_EXECUTION_REQUESTED"
+      },
+      "governance": {
+        "execution_allowed": false,
+        "approval_required": true,
+        "decision": "DRY_RUN",
+        "status": "PASS"
+      }
+    },
+    {
+      "incident": {
+        "incident_id": "3b6d803b2f9c5052e1133b4940003e22e5e138069d63479c3b6421e21584fbd3",
+        "incident_type": "MISSING_SETTLEMENT",
+        "origin": "SYNTHETIC_SLA",
+        "severity": "HIGH",
+        "incident_status": "OPEN",
+        "evidence_type": "HYPOTHESIS",
+        "root_cause_hypothesis": "Approved payment has no settlement within SLA",
+        "recommended_action": "Check settlement ingestion and payment reconciliation",
+        "observed_value": 88,
+        "expected_value": 0,
+        "metric_unit": "RECORDS",
+        "affected_records": 88,
+        "gross_exposure_pence": 1225209,
+        "execution_policy": "RECOMMENDATION_ONLY"
+      },
+      "route": "financial",
+      "trace": [
+        "supervisor",
+        "financial",
+        "root_cause",
+        "recovery",
+        "governance"
+      ],
+      "specialist": {
+        "affected_records": 88,
+        "gross_exposure_pence": 1225209,
+        "observed_value": 88,
+        "metric_unit": "RECORDS",
+        "confirmed_loss": false
+      },
+      "root_cause": {
+        "hypothesis": "Approved payment has no settlement within SLA",
+        "evidence_type": "HYPOTHESIS",
+        "recommended_action": "Check settlement ingestion and payment reconciliation",
+        "mode": "RULE_BASED"
+      },
+      "recovery_plan": {
+        "incident_type": "MISSING_SETTLEMENT",
+        "origin": "SYNTHETIC_SLA",
+        "target": "bankops.incidents.recovery_agent_proposal",
+        "decision": "RECOMMEND_ONLY",
+        "action": "INVESTIGATE_SETTLEMENT",
+        "risk": "MANUAL",
+        "reason": "MANUAL_INVESTIGATION_REQUIRED"
+      },
+      "governance": {
+        "execution_allowed": false,
+        "approval_required": false,
+        "decision": "RECOMMEND_ONLY",
+        "status": "PASS"
+      }
+    },
+    {
+      "incident": {
+        "incident_id": "ea819dd9ec1b560e94979386b09dd54ce43e86f5d3ec74c0891a837880dbaf7e",
+        "incident_type": "ORPHAN_ACCOUNT",
+        "origin": "CONTROLLED_TEST",
+        "severity": "HIGH",
+        "incident_status": "OPEN",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "root_cause_hypothesis": "Invalid account reference deliberately injected",
+        "recommended_action": "Validate account reference before replay",
+        "observed_value": 1,
+        "expected_value": 0,
+        "metric_unit": "RECORDS",
+        "affected_records": 1,
+        "gross_exposure_pence": null,
+        "execution_policy": "RECOMMENDATION_ONLY"
+      },
+      "route": "data_quality",
+      "trace": [
+        "supervisor",
+        "data_quality",
+        "root_cause",
+        "recovery",
+        "governance"
+      ],
+      "specialist": {
+        "affected_records": 1,
+        "observed_value": 1,
+        "metric_unit": "RECORDS"
+      },
+      "root_cause": {
+        "hypothesis": "Invalid account reference deliberately injected",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "recommended_action": "Validate account reference before replay",
+        "mode": "RULE_BASED"
+      },
+      "recovery_plan": {
+        "incident_type": "ORPHAN_ACCOUNT",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_agent_proposal",
+        "decision": "DRY_RUN",
+        "action": "RESTORE_TRUSTED_REFERENCE",
+        "risk": "HIGH",
+        "reason": "NO_EXECUTION_REQUESTED"
+      },
+      "governance": {
+        "execution_allowed": false,
+        "approval_required": true,
+        "decision": "DRY_RUN",
+        "status": "PASS"
+      }
+    },
+    {
+      "incident": {
+        "incident_id": "50e39a392d7a17381088154cc0f355e6c3cdc2a4fcf76849ccf3230b0baebfa6",
+        "incident_type": "SETTLEMENT_FAILED",
+        "origin": "SYNTHETIC_SLA",
+        "severity": "HIGH",
+        "incident_status": "OPEN",
+        "evidence_type": "HYPOTHESIS",
+        "root_cause_hypothesis": "Settlement recorded a failed status",
+        "recommended_action": "Inspect failure reason before authorized retry",
+        "observed_value": 46,
+        "expected_value": 0,
+        "metric_unit": "RECORDS",
+        "affected_records": 46,
+        "gross_exposure_pence": 574710,
+        "execution_policy": "RECOMMENDATION_ONLY"
+      },
+      "route": "financial",
+      "trace": [
+        "supervisor",
+        "financial",
+        "root_cause",
+        "recovery",
+        "governance"
+      ],
+      "specialist": {
+        "affected_records": 46,
+        "gross_exposure_pence": 574710,
+        "observed_value": 46,
+        "metric_unit": "RECORDS",
+        "confirmed_loss": false
+      },
+      "root_cause": {
+        "hypothesis": "Settlement recorded a failed status",
+        "evidence_type": "HYPOTHESIS",
+        "recommended_action": "Inspect failure reason before authorized retry",
+        "mode": "RULE_BASED"
+      },
+      "recovery_plan": {
+        "incident_type": "SETTLEMENT_FAILED",
+        "origin": "SYNTHETIC_SLA",
+        "target": "bankops.incidents.recovery_agent_proposal",
+        "decision": "RECOMMEND_ONLY",
+        "action": "REVIEW_SETTLEMENT_RETRY",
+        "risk": "MANUAL",
+        "reason": "MANUAL_INVESTIGATION_REQUIRED"
+      },
+      "governance": {
+        "execution_allowed": false,
+        "approval_required": false,
+        "decision": "RECOMMEND_ONLY",
+        "status": "PASS"
+      }
+    },
+    {
+      "incident": {
+        "incident_id": "1c4b24555613eae0233673bca5e82826ae2070202e4e1f18cb8a22428089968b",
+        "incident_type": "SETTLEMENT_SLA_BREACH",
+        "origin": "SYNTHETIC_SLA",
+        "severity": "HIGH",
+        "incident_status": "OPEN",
+        "evidence_type": "HYPOTHESIS",
+        "root_cause_hypothesis": "Pending settlement exceeded experimental SLA",
+        "recommended_action": "Investigate settlement processing backlog",
+        "observed_value": 82,
+        "expected_value": 0,
+        "metric_unit": "RECORDS",
+        "affected_records": 82,
+        "gross_exposure_pence": 701990,
+        "execution_policy": "RECOMMENDATION_ONLY"
+      },
+      "route": "financial",
+      "trace": [
+        "supervisor",
+        "financial",
+        "root_cause",
+        "recovery",
+        "governance"
+      ],
+      "specialist": {
+        "affected_records": 82,
+        "gross_exposure_pence": 701990,
+        "observed_value": 82,
+        "metric_unit": "RECORDS",
+        "confirmed_loss": false
+      },
+      "root_cause": {
+        "hypothesis": "Pending settlement exceeded experimental SLA",
+        "evidence_type": "HYPOTHESIS",
+        "recommended_action": "Investigate settlement processing backlog",
+        "mode": "RULE_BASED"
+      },
+      "recovery_plan": {
+        "incident_type": "SETTLEMENT_SLA_BREACH",
+        "origin": "SYNTHETIC_SLA",
+        "target": "bankops.incidents.recovery_agent_proposal",
+        "decision": "RECOMMEND_ONLY",
+        "action": "INVESTIGATE_SETTLEMENT",
+        "risk": "MANUAL",
+        "reason": "MANUAL_INVESTIGATION_REQUIRED"
+      },
+      "governance": {
+        "execution_allowed": false,
+        "approval_required": false,
+        "decision": "RECOMMEND_ONLY",
+        "status": "PASS"
+      }
+    },
+    {
+      "incident": {
+        "incident_id": "a54524eec36b86cb2d41a4f6fc21bbca86063bad209b875e5c1708f761e2c90b",
+        "incident_type": "SOURCE_VOLUME_MISMATCH",
+        "origin": "CONTROLLED_TEST",
+        "severity": "HIGH",
+        "incident_status": "CLOSED",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "root_cause_hypothesis": "Source record deliberately removed",
+        "recommended_action": "Reconcile manifest and recover missing records",
+        "observed_value": 1,
+        "expected_value": 0,
+        "metric_unit": "RECORDS",
+        "affected_records": 1,
+        "gross_exposure_pence": null,
+        "execution_policy": "RECOMMENDATION_ONLY"
+      },
+      "route": "data_quality",
+      "trace": [
+        "supervisor",
+        "data_quality",
+        "root_cause",
+        "recovery",
+        "governance"
+      ],
+      "specialist": {
+        "affected_records": 1,
+        "observed_value": 1,
+        "metric_unit": "RECORDS"
+      },
+      "root_cause": {
+        "hypothesis": "Source record deliberately removed",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "recommended_action": "Reconcile manifest and recover missing records",
+        "mode": "RULE_BASED"
+      },
+      "recovery_plan": {
+        "incident_type": "SOURCE_VOLUME_MISMATCH",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_agent_proposal",
+        "decision": "DRY_RUN",
+        "action": "REPLAY_MISSING_RECORDS",
+        "risk": "MEDIUM",
+        "reason": "NO_EXECUTION_REQUESTED"
+      },
+      "governance": {
+        "execution_allowed": false,
+        "approval_required": false,
+        "decision": "DRY_RUN",
+        "status": "PASS"
+      }
+    },
+    {
+      "incident": {
+        "incident_id": "f4712a62b1488d9fbc82d53571a55969445cda001b66b55383f1e950bde7382b",
+        "incident_type": "STALE",
+        "origin": "SYNTHETIC_FRESHNESS",
+        "severity": "HIGH",
+        "incident_status": "OPEN",
+        "evidence_type": "HYPOTHESIS",
+        "root_cause_hypothesis": "Source freshness threshold breached",
+        "recommended_action": "Inspect upstream delivery and ingestion timestamps",
+        "observed_value": 3979,
+        "expected_value": 900,
+        "metric_unit": "SECONDS",
+        "affected_records": null,
+        "gross_exposure_pence": null,
+        "execution_policy": "RECOMMENDATION_ONLY"
+      },
+      "route": "monitoring",
+      "trace": [
+        "supervisor",
+        "monitoring",
+        "root_cause",
+        "recovery",
+        "governance"
+      ],
+      "specialist": {
+        "observed_seconds": 3979,
+        "threshold_seconds": 900,
+        "synthetic_clock": true
+      },
+      "root_cause": {
+        "hypothesis": "Source freshness threshold breached",
+        "evidence_type": "HYPOTHESIS",
+        "recommended_action": "Inspect upstream delivery and ingestion timestamps",
+        "mode": "RULE_BASED"
+      },
+      "recovery_plan": {
+        "incident_type": "STALE",
+        "origin": "SYNTHETIC_FRESHNESS",
+        "target": "bankops.incidents.recovery_agent_proposal",
+        "decision": "RECOMMEND_ONLY",
+        "action": "INVESTIGATE_FRESHNESS",
+        "risk": "MANUAL",
+        "reason": "MANUAL_INVESTIGATION_REQUIRED"
+      },
+      "governance": {
+        "execution_allowed": false,
+        "approval_required": false,
+        "decision": "RECOMMEND_ONLY",
+        "status": "PASS"
+      }
+    },
+    {
+      "incident": {
+        "incident_id": "deb62f85dbe44c0b2f73b56117d16292a3762fea85764b65d2d8ff1998b8d02a",
+        "incident_type": "STALE",
+        "origin": "SYNTHETIC_FRESHNESS",
+        "severity": "HIGH",
+        "incident_status": "OPEN",
+        "evidence_type": "HYPOTHESIS",
+        "root_cause_hypothesis": "Source freshness threshold breached",
+        "recommended_action": "Inspect upstream delivery and ingestion timestamps",
+        "observed_value": 21581,
+        "expected_value": 900,
+        "metric_unit": "SECONDS",
+        "affected_records": null,
+        "gross_exposure_pence": null,
+        "execution_policy": "RECOMMENDATION_ONLY"
+      },
+      "route": "monitoring",
+      "trace": [
+        "supervisor",
+        "monitoring",
+        "root_cause",
+        "recovery",
+        "governance"
+      ],
+      "specialist": {
+        "observed_seconds": 21581,
+        "threshold_seconds": 900,
+        "synthetic_clock": true
+      },
+      "root_cause": {
+        "hypothesis": "Source freshness threshold breached",
+        "evidence_type": "HYPOTHESIS",
+        "recommended_action": "Inspect upstream delivery and ingestion timestamps",
+        "mode": "RULE_BASED"
+      },
+      "recovery_plan": {
+        "incident_type": "STALE",
+        "origin": "SYNTHETIC_FRESHNESS",
+        "target": "bankops.incidents.recovery_agent_proposal",
+        "decision": "RECOMMEND_ONLY",
+        "action": "INVESTIGATE_FRESHNESS",
+        "risk": "MANUAL",
+        "reason": "MANUAL_INVESTIGATION_REQUIRED"
+      },
+      "governance": {
+        "execution_allowed": false,
+        "approval_required": false,
+        "decision": "RECOMMEND_ONLY",
+        "status": "PASS"
+      }
+    }
+  ],
+  "llm_assisted": [
+    {
+      "incident": {
+        "incident_id": "f4712a62b1488d9fbc82d53571a55969445cda001b66b55383f1e950bde7382b",
+        "incident_type": "STALE",
+        "origin": "SYNTHETIC_FRESHNESS",
+        "severity": "HIGH",
+        "incident_status": "OPEN",
+        "evidence_type": "HYPOTHESIS",
+        "root_cause_hypothesis": "Source freshness threshold breached",
+        "recommended_action": "Inspect upstream delivery and ingestion timestamps",
+        "observed_value": 3979,
+        "expected_value": 900,
+        "metric_unit": "SECONDS",
+        "affected_records": null,
+        "gross_exposure_pence": null,
+        "execution_policy": "RECOMMENDATION_ONLY"
+      },
+      "route": "monitoring",
+      "trace": [
+        "supervisor",
+        "monitoring",
+        "root_cause",
+        "recovery",
+        "governance"
+      ],
+      "specialist": {
+        "observed_seconds": 3979,
+        "threshold_seconds": 900,
+        "synthetic_clock": true
+      },
+      "root_cause": {
+        "hypothesis": "Source freshness threshold breached",
+        "evidence_type": "HYPOTHESIS",
+        "recommended_action": "Inspect upstream delivery and ingestion timestamps",
+        "mode": "LLM_ASSISTED",
+        "model_analysis": {
+          "incident_type": "STALE",
+          "evidence_type": "HYPOTHESIS",
+          "assessment": "Evidence shows timestamp 3979s > threshold 900s, indicating a stale record. Source freshness threshold breach is plausible. Inspect upstream ingestion timestamps."
+        }
+      },
+      "recovery_plan": {
+        "incident_type": "STALE",
+        "origin": "SYNTHETIC_FRESHNESS",
+        "target": "bankops.incidents.recovery_agent_proposal",
+        "decision": "RECOMMEND_ONLY",
+        "action": "INVESTIGATE_FRESHNESS",
+        "risk": "MANUAL",
+        "reason": "MANUAL_INVESTIGATION_REQUIRED"
+      },
+      "governance": {
+        "execution_allowed": false,
+        "approval_required": false,
+        "decision": "RECOMMEND_ONLY",
+        "status": "PASS"
+      }
+    },
+    {
+      "incident": {
+        "incident_id": "ac1eaf0159e78234308038ddceed18cd84c884ab80628f40b138a70330edd06e",
+        "incident_type": "DUPLICATE_TRANSACTION",
+        "origin": "CONTROLLED_TEST",
+        "severity": "CRITICAL",
+        "incident_status": "INVESTIGATING",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "root_cause_hypothesis": "Duplicate transaction deliberately injected",
+        "recommended_action": "Verify payload identity before deduplication",
+        "observed_value": 1,
+        "expected_value": 0,
+        "metric_unit": "RECORDS",
+        "affected_records": 1,
+        "gross_exposure_pence": null,
+        "execution_policy": "RECOMMENDATION_ONLY"
+      },
+      "route": "data_quality",
+      "trace": [
+        "supervisor",
+        "data_quality",
+        "root_cause",
+        "recovery",
+        "governance"
+      ],
+      "specialist": {
+        "affected_records": 1,
+        "observed_value": 1,
+        "metric_unit": "RECORDS"
+      },
+      "root_cause": {
+        "hypothesis": "Duplicate transaction deliberately injected",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "recommended_action": "Verify payload identity before deduplication",
+        "mode": "LLM_ASSISTED",
+        "model_analysis": {
+          "incident_type": "DUPLICATE_TRANSACTION",
+          "evidence_type": "KNOWN_TEST_INJECTION",
+          "assessment": "The evidence indicates a deliberate transaction insertion. Likely a test or malicious payload triggering duplicate detection logic. Immediate audit of ingestion pipeline and payload validation is advised."
+        }
+      },
+      "recovery_plan": {
+        "incident_type": "DUPLICATE_TRANSACTION",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_agent_proposal",
+        "decision": "DRY_RUN",
+        "action": "DEDUPLICATE_IDENTICAL",
+        "risk": "LOW",
+        "reason": "NO_EXECUTION_REQUESTED"
+      },
+      "governance": {
+        "execution_allowed": false,
+        "approval_required": false,
+        "decision": "DRY_RUN",
+        "status": "PASS"
+      }
+    },
+    {
+      "incident": {
+        "incident_id": "e980b7fdfc00dc0a6025e4a306eea8038b028bb95664b3eb7ad811bf8f36c371",
+        "incident_type": "FINANCIAL_RECONCILIATION_FAILURE",
+        "origin": "CONTROLLED_TEST",
+        "severity": "CRITICAL",
+        "incident_status": "OPEN",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "root_cause_hypothesis": "Transaction amount deliberately altered",
+        "recommended_action": "Reconcile monetary values against trusted source",
+        "observed_value": 100,
+        "expected_value": 0,
+        "metric_unit": "PENCE",
+        "affected_records": null,
+        "gross_exposure_pence": null,
+        "execution_policy": "RECOMMENDATION_ONLY"
+      },
+      "route": "financial",
+      "trace": [
+        "supervisor",
+        "financial",
+        "root_cause",
+        "recovery",
+        "governance"
+      ],
+      "specialist": {
+        "affected_records": null,
+        "gross_exposure_pence": null,
+        "observed_value": 100,
+        "metric_unit": "PENCE",
+        "confirmed_loss": false
+      },
+      "root_cause": {
+        "hypothesis": "Transaction amount deliberately altered",
+        "evidence_type": "KNOWN_TEST_INJECTION",
+        "recommended_action": "Reconcile monetary values against trusted source",
+        "mode": "LLM_ASSISTED",
+        "model_analysis": {
+          "incident_type": "FINANCIAL_RECONCILIATION_FAILURE",
+          "evidence_type": "KNOWN_TEST_INJECTION",
+          "assessment": "Test injection indicates a deliberate alteration of transaction amounts. No gross exposure reported; observed value is 100 pence. Loss not confirmed. Recommended to perform reconciliation against a trusted source to validate consistency."
+        }
+      },
+      "recovery_plan": {
+        "incident_type": "FINANCIAL_RECONCILIATION_FAILURE",
+        "origin": "CONTROLLED_TEST",
+        "target": "bankops.incidents.recovery_agent_proposal",
+        "decision": "DRY_RUN",
+        "action": "RECONCILE_TRUSTED_SOURCE",
+        "risk": "HIGH",
+        "reason": "NO_EXECUTION_REQUESTED"
+      },
+      "governance": {
+        "execution_allowed": false,
+        "approval_required": true,
+        "decision": "DRY_RUN",
+        "status": "PASS"
+      }
+    }
+  ]
+}

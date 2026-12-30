@@ -1,0 +1,19 @@
+{
+  "phase": "21.3-21.5",
+  "framework": "LangGraph",
+  "model": "databricks-gpt-oss-20b",
+  "configured_agent_roles": 7,
+  "deterministic_investigations": 10,
+  "llm_assisted_investigations": 3,
+  "specialist_distribution": {
+    "data_quality": 4,
+    "financial": 4,
+    "monitoring": 2
+  },
+  "decision_distribution": {
+    "DRY_RUN": 5,
+    "RECOMMEND_ONLY": 5
+  },
+  "unauthorized_executions": 0,
+  "status": "PASS"
+}

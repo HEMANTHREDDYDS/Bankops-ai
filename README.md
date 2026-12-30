@@ -199,3 +199,12 @@ See [Phase 9 documentation](docs/batch_ingestion.md).
 - Delta-based incident registry.
 
 See [Pipeline Observability](docs/pipeline_observability.md).
+
+## Incident Management and Root Cause Analysis
+
+- Persistent incident lifecycle and audit history.
+- Validated state transitions and incident reopening.
+- Root cause hypotheses and financial impact assessment.
+- Incident correlation and safe recovery recommendations.
+
+See [Incident Management](docs/incident_management.md).

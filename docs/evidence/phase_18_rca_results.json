@@ -1,0 +1,23 @@
+{
+  "phase": "18.6-18.10",
+  "run_id": "36b4fdff7e6044518876e1e3d0136b54",
+  "lifecycle_run_id": "e06ff2c6f68a478cbc362b2cca0958a8",
+  "detection_run_id": "4d425571c88d4316ac0e2557f5957512",
+  "analyzed_incidents": 10,
+  "known_controlled_causes": 5,
+  "operational_hypotheses": 5,
+  "settlement_affected_payments": 216,
+  "settlement_gross_exposure_pence": 2501909,
+  "correlation_groups": {
+    "SOURCE_FRESHNESS": 2,
+    "SETTLEMENT_OPERATIONS": 3,
+    "CONTROLLED_TRANSACTION_QUALITY": 5
+  },
+  "recovery_recommendations": 10,
+  "duplicate_analysis_records": 0,
+  "replay_records_inserted": 0,
+  "original_source_versions_unchanged": true,
+  "autonomous_recovery_executed": false,
+  "analysis_table": "bankops.incidents.root_cause_analysis",
+  "status": "PASS"
+}

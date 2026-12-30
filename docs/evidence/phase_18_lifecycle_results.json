@@ -1,0 +1,25 @@
+{
+  "phase": "18.1-18.5",
+  "run_id": "e06ff2c6f68a478cbc362b2cca0958a8",
+  "detection_run_id": "4d425571c88d4316ac0e2557f5957512",
+  "registered_incidents": 10,
+  "lifecycle_events": 21,
+  "valid_transitions": 11,
+  "invalid_transitions_blocked": 3,
+  "closed_incidents": 1,
+  "reopened_events": 1,
+  "state_distribution": {
+    "OPEN": 7,
+    "CLOSED": 1,
+    "INVESTIGATING": 1,
+    "ACKNOWLEDGED": 1
+  },
+  "duplicate_events": 0,
+  "broken_audit_chains": 0,
+  "replay_events_inserted": 0,
+  "state_reconstruction": "PASS",
+  "source_registry_unchanged": true,
+  "execution_mode": "CONTROLLED_SIMULATION",
+  "lifecycle_table": "bankops.incidents.incident_lifecycle_events",
+  "status": "PASS"
+}

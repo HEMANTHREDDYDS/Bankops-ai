@@ -150,3 +150,13 @@ See [Phase 9 documentation](docs/batch_ingestion.md).
 - Zero duplicates and zero financial difference.
 
 [Implementation details](docs/autoloader_schema_evolution.md)
+
+## Structured Streaming
+
+- Incremental Spark micro-batch processing.
+- Stateful deduplication and event-time watermarks.
+- Five-minute streaming window aggregation.
+- Late-event quarantine and controlled recovery.
+- Zero financial discrepancies and duplicate protected records.
+
+[Implementation details](docs/structured_streaming.md)

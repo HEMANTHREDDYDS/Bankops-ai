@@ -1,0 +1,71 @@
+{
+  "phase": "13.1-13.5",
+  "run_id": "56290716193a47f796dc9a76160aa708",
+  "streaming_trigger": "AVAILABLE_NOW",
+  "max_files_per_trigger": 1,
+  "initial_records": 300,
+  "incremental_records": 50,
+  "final_target_records": 350,
+  "total_nonempty_micro_batches": 4,
+  "initial_run": {
+    "query_id": "63d757b4-3f5f-4f7d-a955-8d7b331cd855",
+    "run_id": "7e7bc236-7e85-43f5-8d6f-6b2f53d8153f",
+    "duration_seconds": 6.233,
+    "metrics_source": "DELTA_HISTORY",
+    "recovered_initial_metrics": true,
+    "micro_batches": [
+      {
+        "batch_id": "0",
+        "delta_version": 1,
+        "input_records": 100
+      },
+      {
+        "batch_id": "1",
+        "delta_version": 2,
+        "input_records": 100
+      },
+      {
+        "batch_id": "2",
+        "delta_version": 3,
+        "input_records": 100
+      }
+    ],
+    "input_records": 300
+  },
+  "incremental_run": {
+    "query_id": "63d757b4-3f5f-4f7d-a955-8d7b331cd855",
+    "run_id": "49761edd-7a28-46bc-a582-2400d9b00c44",
+    "duration_seconds": 9.254,
+    "metrics_source": "DELTA_HISTORY",
+    "recovered_initial_metrics": false,
+    "micro_batches": [
+      {
+        "batch_id": "3",
+        "delta_version": 4,
+        "input_records": 50
+      }
+    ],
+    "input_records": 50
+  },
+  "replay_run": {
+    "query_id": "63d757b4-3f5f-4f7d-a955-8d7b331cd855",
+    "run_id": "b47603d5-fdda-4f53-b90a-d7ca788e42e5",
+    "duration_seconds": 5.089,
+    "metrics_source": "DELTA_HISTORY",
+    "recovered_initial_metrics": false,
+    "micro_batches": [],
+    "input_records": 0
+  },
+  "invalid_latency_records": 0,
+  "missing_processing_timestamps": 0,
+  "duplicate_primary_keys": 0,
+  "missing_records": 0,
+  "unexpected_records": 0,
+  "expected_amount_pence": 18036948,
+  "actual_amount_pence": 18036948,
+  "financial_difference_pence": 0,
+  "original_bronze_version_unchanged": true,
+  "target_table": "bankops.incidents.streaming_transactions_56290716193a47f796dc9a76160aa708",
+  "checkpoint_path": "/Volumes/bankops/bronze/checkpoints/structured_streaming/56290716193a47f796dc9a76160aa708",
+  "status": "PASS"
+}

@@ -346,3 +346,7 @@ Completed automatic schema inference, schema evolution, rescued data, checkpoint
 ## Phase 13 - Structured Streaming
 
 Completed micro-batch processing, streaming transformations, stateful deduplication, watermarks, window aggregation and controlled late-arrival recovery. Both experiments passed.
+
+## Phase 14 - Change Data Capture
+
+Completed ordered customer CDC, Delta MERGE, sequence tracking, deletion tombstones, duplicate replay protection, conflicting event detection, quarantine and controlled recovery. Both Databricks integration experiments passed.

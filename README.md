@@ -160,3 +160,13 @@ See [Phase 9 documentation](docs/batch_ingestion.md).
 - Zero financial discrepancies and duplicate protected records.
 
 [Implementation details](docs/structured_streaming.md)
+
+## Change Data Capture
+
+- Ordered Delta MERGE for INSERT, UPDATE and DELETE events.
+- 205 customer CDC events applied and replay validated.
+- Sequence tracking, tombstones and event fingerprinting.
+- Out-of-order event protection and controlled recovery.
+- Persistent CDC audit and quarantine evidence.
+
+[Implementation details](docs/change_data_capture.md)

@@ -167,4 +167,24 @@ def recovery_plan(incident_id: IncidentId) -> dict:
     return recommend_recovery(incident_id)
 
 
+@router.get("/monitoring")
+def monitoring_snapshot() -> dict:
+    """Return verified pipeline monitoring snapshots."""
+    files = {
+        "silver": "phase_16_silver_results.json",
+        "gold": "phase_16_gold_results.json",
+        "monitoring": "phase_17_monitoring_results.json",
+        "incidents": "phase_17_incidents_results.json",
+        "workflow": "phase_19_success.json",
+    }
+
+    return {
+        "data_source": "VERSIONED_SYNTHETIC_EVIDENCE",
+        **{
+            name: json.loads((ROOT / "docs/evidence" / filename).read_text())
+            for name, filename in files.items()
+        },
+    }
+
+
 app.include_router(router)

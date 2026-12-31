@@ -67,3 +67,5 @@ reports/ingestion/
 /reports/memory/
 /reports/mcp/
 /reports/api/
+/reports/dashboard/
+.streamlit/secrets.toml

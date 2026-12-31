@@ -396,3 +396,9 @@ authorization protection using verified synthetic evidence snapshots.
 Implemented authenticated banking REST APIs, fail-closed security,
 request validation, LangGraph investigations and read-only
 recovery recommendations. Validated 17 HTTP requests.
+
+## Phase 25 - Streamlit Dashboard
+
+Implemented six interactive dashboard sections, authenticated
+backend integration, incident investigation and safety-gated
+recovery recommendations. All six pages passed validation.

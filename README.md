@@ -266,3 +266,15 @@ See [MCP Integration](docs/mcp_integration.md).
 - Seventeen validated HTTP requests
 
 See [Backend API](docs/backend_api.md).
+
+## BankOps AI Dashboard
+
+- Six interactive Streamlit dashboard sections
+- Authenticated FastAPI integration
+- Banking and pipeline monitoring
+- LangGraph investigations and historical RAG evidence
+- Advisory-only recovery recommendations
+
+Launch locally using `python -m frontend.launch`.
+
+See [Dashboard Documentation](docs/dashboard.md).

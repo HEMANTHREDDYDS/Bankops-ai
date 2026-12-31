@@ -1,0 +1,38 @@
+{
+  "phase": "25.1-25.10",
+  "framework": "Streamlit",
+  "total_pages": 6,
+  "validated_pages": 6,
+  "backend_transport": "LOCAL_HTTP",
+  "authentication": "PASS",
+  "investigation_button": "PASS",
+  "recovery_execution_enabled": false,
+  "data_source": "VERSIONED_SYNTHETIC_EVIDENCE",
+  "page_results": [
+    {
+      "page": "Overview",
+      "status": "PASS"
+    },
+    {
+      "page": "Pipeline monitoring",
+      "status": "PASS"
+    },
+    {
+      "page": "Incidents",
+      "status": "PASS"
+    },
+    {
+      "page": "AI investigation",
+      "status": "PASS"
+    },
+    {
+      "page": "Incident memory",
+      "status": "PASS"
+    },
+    {
+      "page": "Recovery runbooks",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

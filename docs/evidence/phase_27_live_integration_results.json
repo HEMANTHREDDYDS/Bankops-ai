@@ -1,0 +1,85 @@
+{
+  "phase": "27",
+  "platform": "Databricks Apps",
+  "deployment_status": "SUCCEEDED",
+  "data_source": "LIVE_UNITY_CATALOG",
+  "read_only_tables": 7,
+  "hosted_dashboard_pages_verified": 6,
+  "incidents_investigated": 10,
+  "matched_root_cause_evidence": 5,
+  "recovery_executed": false,
+  "historical_rag_memory": true,
+  "investigation_results": [
+    {
+      "incident_type": "SETTLEMENT_SLA_BREACH",
+      "specialist": "financial",
+      "evidence_type": "HYPOTHESIS",
+      "decision": "RECOMMEND_ONLY",
+      "execution_authorized": false
+    },
+    {
+      "incident_type": "MISSING_SETTLEMENT",
+      "specialist": "financial",
+      "evidence_type": "HYPOTHESIS",
+      "decision": "RECOMMEND_ONLY",
+      "execution_authorized": false
+    },
+    {
+      "incident_type": "SETTLEMENT_FAILED",
+      "specialist": "financial",
+      "evidence_type": "HYPOTHESIS",
+      "decision": "RECOMMEND_ONLY",
+      "execution_authorized": false
+    },
+    {
+      "incident_type": "SOURCE_VOLUME_MISMATCH",
+      "specialist": "data_quality",
+      "evidence_type": "UNVERIFIED",
+      "decision": "DRY_RUN",
+      "execution_authorized": false
+    },
+    {
+      "incident_type": "DUPLICATE_TRANSACTION",
+      "specialist": "data_quality",
+      "evidence_type": "UNVERIFIED",
+      "decision": "DRY_RUN",
+      "execution_authorized": false
+    },
+    {
+      "incident_type": "MISSING_REQUIRED_AMOUNT",
+      "specialist": "data_quality",
+      "evidence_type": "UNVERIFIED",
+      "decision": "DRY_RUN",
+      "execution_authorized": false
+    },
+    {
+      "incident_type": "STALE",
+      "specialist": "monitoring",
+      "evidence_type": "HYPOTHESIS",
+      "decision": "RECOMMEND_ONLY",
+      "execution_authorized": false
+    },
+    {
+      "incident_type": "FINANCIAL_RECONCILIATION_FAILURE",
+      "specialist": "financial",
+      "evidence_type": "UNVERIFIED",
+      "decision": "DRY_RUN",
+      "execution_authorized": false
+    },
+    {
+      "incident_type": "ORPHAN_ACCOUNT",
+      "specialist": "data_quality",
+      "evidence_type": "UNVERIFIED",
+      "decision": "DRY_RUN",
+      "execution_authorized": false
+    },
+    {
+      "incident_type": "STALE",
+      "specialist": "monitoring",
+      "evidence_type": "HYPOTHESIS",
+      "decision": "RECOMMEND_ONLY",
+      "execution_authorized": false
+    }
+  ],
+  "status": "PASS"
+}

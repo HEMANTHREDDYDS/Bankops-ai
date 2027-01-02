@@ -288,3 +288,11 @@ BankOps AI is deployed on Databricks Apps.
 [View dashboard screenshots](screenshots/)
 
 [Deployment documentation](docs/cloud_deployment.md)
+
+## Live Unity Catalog Integration
+
+BankOps AI connects directly to governed Databricks tables using read-only application permissions.
+
+![Live banking dashboard](screenshots/live/01_live_banking_overview.png)
+
+[Live integration documentation](docs/live_unity_catalog.md)

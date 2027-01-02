@@ -2,3 +2,9 @@ command:
   - streamlit
   - run
   - deployment/streamlit_app.py
+
+env:
+  - name: BANKOPS_DATA_MODE
+    value: LIVE
+  - name: BANKOPS_WAREHOUSE_ID
+    valueFrom: sql-warehouse

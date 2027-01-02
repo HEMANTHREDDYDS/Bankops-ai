@@ -1,9 +1,11 @@
 """BankOps AI REST API."""
 
 import json
+import os
 from pathlib import Path
 from typing import Annotated
 
+from databricks.sdk.errors import DatabricksError
 from fastapi import (
     APIRouter,
     Depends,
@@ -15,6 +17,14 @@ from fastapi import Path as ApiPath
 
 from agents.supervisor import build_graph, investigate
 from backend.auth import require_api_key
+from backend.live_data import (
+    LiveIncidentNotFound,
+    get_live_incident,
+    get_live_monitoring,
+    get_live_overview,
+    list_live_incidents,
+    recommend_live_recovery,
+)
 from mcp_server.server import (
     get_banking_overview,
     get_incident_details,
@@ -54,11 +64,35 @@ Category = Annotated[
 
 def require_incident(incident_id):
     try:
+        if live_enabled():
+            return live_response(lambda: get_live_incident(incident_id))
+
         return get_incident_details(incident_id)["incident"]
-    except ValueError as error:
+    except (ValueError, LiveIncidentNotFound) as error:
         raise HTTPException(
             status_code=404,
             detail="Incident not found",
+        ) from error
+
+
+def live_enabled():
+    return os.environ.get("BANKOPS_DATA_MODE") == "LIVE"
+
+
+def live_response(loader):
+    try:
+        return loader()
+    except (
+        DatabricksError,
+        RuntimeError,
+        TimeoutError,
+        KeyError,
+        ValueError,
+        TypeError,
+    ) as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Live banking data unavailable",
         ) from error
 
 
@@ -67,13 +101,20 @@ def health() -> dict:
     return {
         "status": "ok",
         "service": "BankOps AI",
-        "data_source": "VERSIONED_SYNTHETIC_EVIDENCE",
+        "data_source": (
+            "MIXED_LIVE_AND_HISTORICAL_EVIDENCE"
+            if live_enabled()
+            else "VERSIONED_SYNTHETIC_EVIDENCE"
+        ),
         "recovery_execution_enabled": False,
     }
 
 
 @router.get("/overview")
 def overview() -> dict:
+    if live_enabled():
+        return live_response(get_live_overview)
+
     return get_banking_overview()
 
 
@@ -81,6 +122,9 @@ def overview() -> dict:
 def incident_registry(
     limit: Annotated[int, Query(ge=1, le=20)] = 10,
 ) -> dict:
+    if live_enabled():
+        return live_response(lambda: list_live_incidents(limit))
+
     return list_incidents(limit)
 
 
@@ -162,14 +206,20 @@ def investigate_incident(incident_id: IncidentId) -> dict:
 
 @router.get("/incidents/{incident_id}/recovery-plan")
 def recovery_plan(incident_id: IncidentId) -> dict:
-    require_incident(incident_id)
+    incident = require_incident(incident_id)
+
+    if live_enabled():
+        return live_response(lambda: recommend_live_recovery(incident))
 
     return recommend_recovery(incident_id)
 
 
 @router.get("/monitoring")
 def monitoring_snapshot() -> dict:
-    """Return verified pipeline monitoring snapshots."""
+    """Return live or historical pipeline monitoring."""
+    if live_enabled():
+        return live_response(get_live_monitoring)
+
     files = {
         "silver": "phase_16_silver_results.json",
         "gold": "phase_16_gold_results.json",

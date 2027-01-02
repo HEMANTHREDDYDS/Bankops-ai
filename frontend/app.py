@@ -45,9 +45,14 @@ def choose_incident(records, key):
 
 def overview():
     st.title("Banking overview")
-    st.caption("Verified historical banking snapshot")
+    result = get("overview")
 
-    metrics = get("overview")["metrics"]
+    if result["source"] == "LIVE_UNITY_CATALOG":
+        st.caption("Live Unity Catalog banking metrics")
+    else:
+        st.caption("Verified historical banking snapshot")
+
+    metrics = result["metrics"]
 
     cards = st.columns(4)
 
@@ -141,6 +146,30 @@ def monitoring():
     st.title("Pipeline monitoring")
 
     result = get("monitoring")
+
+    if result["data_source"] == "LIVE_UNITY_CATALOG":
+        health = result["health"]
+
+        st.caption("Latest recorded monitoring run from Unity Catalog")
+
+        columns = st.columns(4)
+        columns[0].metric("Health", health["health_status"])
+        columns[1].metric("Quality score", health["quality_score"])
+        columns[2].metric("Failed checks", health["failed_checks"])
+        columns[3].metric("Freshness alerts", health["freshness_alerts"])
+
+        st.caption(f"Last checked: {health['checked_at']}")
+
+        for title, key in [
+            ("Data quality checks", "quality_checks"),
+            ("Source freshness", "source_freshness"),
+            ("Workflow tasks", "workflow_tasks"),
+        ]:
+            st.subheader(title)
+            st.dataframe(result[key], hide_index=True, width="stretch")
+
+        return
+
     silver = result["silver"]
     gold = result["gold"]
 
@@ -276,6 +305,7 @@ def ai_investigation():
 
 def incident_memory():
     st.title("Incident memory")
+    st.caption("Historical knowledge and saved RAG evidence")
 
     records = get("incidents")["incidents"]
 
@@ -358,7 +388,12 @@ def main():
         st.sidebar.success("API connected")
 
         st.sidebar.caption(
-            "Synthetic historical evidence. Recovery execution disabled."
+            (
+                "Live banking, monitoring and incidents. Historical RAG memory."
+                if health["data_source"] == "MIXED_LIVE_AND_HISTORICAL_EVIDENCE"
+                else "Synthetic historical evidence."
+            )
+            + " Recovery execution disabled."
         )
 
         views = {

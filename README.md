@@ -98,6 +98,12 @@ With a configured Python environment, run:
 
 The historical demonstration does not require live Databricks access.
 
+## Databricks Workflow Orchestration
+
+![Databricks Medallion Validation Workflow](screenshots/orchestration/01_workflow_dag.png)
+
+Successful orchestrated Bronze, Silver and Gold validation with task dependency management and finalization.
+
 ## Documentation
 
 - [System architecture](docs/system_architecture.md)

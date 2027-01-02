@@ -8,4 +8,4 @@
 - Synthetic banking data only.
 - Recovery execution disabled.
 - Workspace authorization required.
-- Live Unity Catalog integration pending.
+- Live Unity Catalog integration enabled and validated.

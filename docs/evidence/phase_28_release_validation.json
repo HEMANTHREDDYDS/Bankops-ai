@@ -1,0 +1,104 @@
+{
+  "phase": "28.1-28.3",
+  "data_source": "LIVE_UNITY_CATALOG",
+  "test_transport": "IN_PROCESS_HTTP",
+  "requests_validated": 14,
+  "banking_transactions": 10000,
+  "incidents": 10,
+  "quality_checks": 64,
+  "failed_quality_checks": 0,
+  "freshness_alerts": 2,
+  "pipeline_health": "WARNING",
+  "authentication": "PASS",
+  "financial_reconciliation": "PASS",
+  "recovery_execution_protection": "PASS",
+  "financial_specialist_routing": "PASS",
+  "production_certified": false,
+  "request_results": [
+    {
+      "method": "GET",
+      "endpoint": "/health",
+      "status_code": 200,
+      "duration_seconds": 0.004
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/overview",
+      "status_code": 401,
+      "duration_seconds": 0.0013
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/overview",
+      "status_code": 200,
+      "duration_seconds": 1.8804
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/monitoring",
+      "status_code": 200,
+      "duration_seconds": 2.719
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/incidents",
+      "status_code": 200,
+      "duration_seconds": 1.3619
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/incidents/e980b7fdfc00dc0a6025e4a306eea8038b028bb95664b3eb7ad811bf8f36c371",
+      "status_code": 200,
+      "duration_seconds": 1.2405
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/incidents/e980b7fdfc00dc0a6025e4a306eea8038b028bb95664b3eb7ad811bf8f36c371/investigate",
+      "status_code": 200,
+      "duration_seconds": 1.4783
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/incidents/e980b7fdfc00dc0a6025e4a306eea8038b028bb95664b3eb7ad811bf8f36c371/recovery-plan",
+      "status_code": 200,
+      "duration_seconds": 1.3148
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/runbooks/FINANCIAL_RECONCILIATION_FAILURE",
+      "status_code": 200,
+      "duration_seconds": 0.0054
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/memory/DUPLICATE_TRANSACTION",
+      "status_code": 200,
+      "duration_seconds": 0.0062
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/rag",
+      "status_code": 200,
+      "duration_seconds": 0.0034
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/incidents/e980b7fdfc00dc0a6025e4a306eea8038b028bb95664b3eb7ad811bf8f36c371/execute",
+      "status_code": 404,
+      "duration_seconds": 0.0014
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/incidents?limit=1000",
+      "status_code": 422,
+      "duration_seconds": 0.0017
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/incidents/INVALID",
+      "status_code": 422,
+      "duration_seconds": 0.0017
+    }
+  ],
+  "status": "PASS"
+}

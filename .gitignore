@@ -69,3 +69,4 @@ reports/ingestion/
 /reports/api/
 /reports/dashboard/
 .streamlit/secrets.toml
+/reports/deployment/

@@ -1,0 +1,16 @@
+{
+  "phase": "26",
+  "platform": "Databricks Apps",
+  "application": "bankops-ai",
+  "deployment_status": "SUCCEEDED",
+  "compute_status": "ACTIVE",
+  "local_dashboard_pages_validated": 6,
+  "hosted_pages_manually_verified": [
+    "Overview"
+  ],
+  "screenshots_saved": 7,
+  "api_connected": true,
+  "data_source": "VERSIONED_SYNTHETIC_EVIDENCE",
+  "recovery_execution_enabled": false,
+  "status": "PASS"
+}

@@ -1,0 +1,4 @@
+command:
+  - streamlit
+  - run
+  - deployment/streamlit_app.py

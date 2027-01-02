@@ -5,12 +5,6 @@ import streamlit as st
 
 from frontend.api_client import ApiError, request
 
-st.set_page_config(
-    page_title="BankOps AI",
-    page_icon="🏦",
-    layout="wide",
-)
-
 PAGES = [
     "Overview",
     "Pipeline monitoring",
@@ -343,6 +337,12 @@ def recovery_runbooks():
 
 
 def main():
+    st.set_page_config(
+        page_title="BankOps AI",
+        page_icon="🏦",
+        layout="wide",
+    )
+
     st.sidebar.title("BankOps AI")
     st.sidebar.caption("Operations Intelligence")
 

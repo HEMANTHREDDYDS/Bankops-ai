@@ -22,6 +22,7 @@ def running_backend():
         port = sock.getsockname()[1]
 
     environment = os.environ.copy()
+    environment["BANKOPS_API_MODE"] = "HTTP"
 
     environment["BANKOPS_API_KEY"] = secrets.token_urlsafe(32)
     environment["BANKOPS_API_URL"] = f"http://127.0.0.1:{port}"

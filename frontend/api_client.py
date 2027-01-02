@@ -1,35 +1,59 @@
-"""Authenticated HTTP client for the dashboard."""
+"""Authenticated local and embedded API transport."""
 
+import asyncio
 import os
 
 import httpx
+
+from backend.api import app as backend_app
 
 
 class ApiError(RuntimeError):
     """Dashboard API connection failure."""
 
 
-def request(path, method="GET"):
-    base_url = os.environ.get(
-        "BANKOPS_API_URL",
-        "http://127.0.0.1:8000",
-    )
+async def embedded_request(path, method, key):
+    transport = httpx.ASGITransport(app=backend_app)
 
+    async with httpx.AsyncClient(
+        transport=transport,
+        base_url="http://bankops.internal",
+        headers={"X-API-Key": key},
+        trust_env=False,
+    ) as client:
+        return await client.request(method, path)
+
+
+def request(path, method="GET"):
     key = os.environ.get("BANKOPS_API_KEY")
 
     if not key:
         raise ApiError("API authentication is not configured")
 
+    mode = os.environ.get("BANKOPS_API_MODE", "HTTP")
+
     try:
-        with httpx.Client(
-            base_url=base_url,
-            headers={"X-API-Key": key},
-            timeout=15,
-            trust_env=False,
-        ) as client:
-            response = client.request(method, path)
-            response.raise_for_status()
-            return response.json()
+        if mode == "EMBEDDED":
+            response = asyncio.run(embedded_request(path, method, key))
+
+        elif mode == "HTTP":
+            with httpx.Client(
+                base_url=os.environ.get(
+                    "BANKOPS_API_URL",
+                    "http://127.0.0.1:8000",
+                ),
+                headers={"X-API-Key": key},
+                timeout=15,
+                trust_env=False,
+            ) as client:
+                response = client.request(method, path)
+
+        else:
+            raise ApiError("Unsupported API mode")
+
+        response.raise_for_status()
+
+        return response.json()
 
     except httpx.HTTPStatusError as error:
         raise ApiError(f"Backend returned HTTP {error.response.status_code}") from error
